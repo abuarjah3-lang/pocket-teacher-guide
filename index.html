@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دليل جيب المعلم — 100 بطاقة تشغيلية على إطار TRAIN | تأليف: شريف حمدان عرجه">
+<title>دليل جيب المعلم | 100 بطاقة تشغيلية — إطار TRAIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-light: #153159;
+    --gold: #C8A24A;
+    --gold-soft: #F3EAD3;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --success: #0F766E;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  /* Header / Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11, 31, 58, 0.97);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border-bottom: 2px solid var(--gold);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: #fff; text-decoration: none; }
+  .brand-badge { background: var(--gold); color: var(--navy); padding: 2px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-links a, .btn-top {
+    color: #E2E8F0; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; transition: 0.2s; border: none; background: transparent; cursor: pointer; font-family: inherit;
+  }
+  .nav-links a:hover, .btn-top:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .btn-gold { background: var(--gold) !important; color: var(--navy) !important; font-weight: 800 !important; }
+  .btn-gold:hover { filter: brightness(1.06); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0B1F3A 0%, #163864 65%, #0D2545 100%);
+    color: #fff;
+    padding: 48px 18px 42px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-pill {
+    display: inline-block; background: rgba(200,162,74,0.18); color: #F2D785;
+    border: 1px solid rgba(200,162,74,0.5); padding: 4px 16px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
+  }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+  .hero p { color: #CBD5E1; font-size: 1.05rem; max-width: 720px; margin: 0 auto 22px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin: 24px 0 20px; }
+  .stat-box {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 12px;
+  }
+  .stat-num { font-size: 1.5rem; font-weight: 800; color: #F2D785; display: block; }
+  .stat-lbl { font-size: 0.82rem; color: #E2E8F0; }
+  .compat-bar {
+    margin-top: 16px; display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    background: rgba(0,0,0,0.22); padding: 8px 18px; border-radius: 999px; font-size: 0.85rem;
+  }
+  .compat-bar span { color: #F2D785; font-weight: 700; }
+
+  /* Sections */
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 18px; }
+  .section-head { margin-bottom: 20px; border-right: 4px solid var(--gold); padding-right: 14px; }
+  .section-head h2 { font-size: 1.5rem; color: var(--navy); font-weight: 800; }
+  .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+  .author-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: 0 2px 10px rgba(11,31,58,0.05); margin-bottom: 28px;
+  }
+  .author-card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.2rem; }
+  .author-sig { margin-top: 12px; font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+
+  /* Tabs (Foundational chapter) */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--navy);
+    padding: 9px 16px; border-radius: 10px; font-family: inherit; font-weight: 700;
+    cursor: pointer; transition: 0.2s; font-size: 0.92rem;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab-panel {
+    display: none; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 10px rgba(11,31,58,0.04);
+  }
+  .tab-panel.active { display: block; }
+  table.comp-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  table.comp-table th, table.comp-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  table.comp-table th { background: var(--navy); color: #fff; font-weight: 700; }
+  table.comp-table tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* TRAIN grid */
+  .train-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .train-item {
+    background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--gold);
+    border-radius: 12px; padding: 16px;
+  }
+  .train-letter { font-size: 1.5rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .train-title { font-weight: 800; color: var(--gold); font-size: 0.95rem; margin: 4px 0; }
+  .train-desc { font-size: 0.88rem; color: var(--muted); }
+
+  /* Library Controls */
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(11,31,58,0.04);
+  }
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .search-input {
+    flex: 1; min-width: 220px; padding: 11px 14px; border: 1px solid var(--border);
+    border-radius: 10px; font-family: inherit; font-size: 0.96rem;
+  }
+  .search-input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .chip-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: #F8FAFC; color: var(--text);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .chip:hover { border-color: var(--navy); }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip.fav-chip.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .results-meta { font-size: 0.88rem; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+  /* Cards Grid */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .p-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 2px 6px rgba(11,31,58,0.03);
+  }
+  .p-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,31,58,0.08); border-color: #CBD5E1; }
+  .p-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .p-code { background: var(--navy); color: #fff; font-weight: 800; font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; }
+  .p-new { background: var(--gold-soft); color: #8A6516; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .fav-btn {
+    background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: #CBD5E1; line-height: 1;
+  }
+  .fav-btn.is-fav { color: var(--gold); }
+  .p-title { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+  .p-goal { font-size: 0.88rem; color: var(--muted); flex: 1; }
+  .p-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-open {
+    flex: 1; background: var(--navy); color: #fff; border: none; padding: 8px 12px;
+    border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+  }
+  .btn-open:hover { background: var(--navy-light); }
+  .btn-copy-sm {
+    background: #F1F5F9; color: var(--navy); border: 1px solid var(--border); padding: 8px 12px;
+    border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  }
+  .btn-copy-sm:hover { background: var(--gold-soft); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(11,31,58,0.65); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 780px; width: 100%;
+    max-height: 92vh; overflow-y: auto; padding: 24px; position: relative;
+    border-top: 5px solid var(--gold);
+  }
+  .modal-close {
+    position: sticky; top: 0; float: left; background: #F1F5F9; border: none;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 800; color: var(--navy);
+  }
+  .modal h3 { color: var(--navy); font-size: 1.35rem; margin-bottom: 4px; }
+  .vars-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+    background: #F8FAFC; border: 1px solid var(--border); padding: 14px; border-radius: 10px; margin: 14px 0;
+  }
+  .var-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .var-field input {
+    width: 100%; padding: 7px 10px; border: 1px solid #CBD5E1; border-radius: 7px; font-family: inherit; font-size: 0.88rem;
+  }
+  .prompt-preview {
+    background: #0F172A; color: #F8FAFC; padding: 16px; border-radius: 10px;
+    white-space: pre-wrap; font-size: 0.92rem; line-height: 1.85; border-right: 4px solid var(--gold);
+  }
+  .indicator-box {
+    background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534;
+    padding: 10px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; font-weight: 600;
+  }
+  .notes-area {
+    width: 100%; min-height: 75px; padding: 10px; border: 1px solid var(--border);
+    border-radius: 8px; font-family: inherit; font-size: 0.9rem; margin-top: 6px;
+  }
+  .modal-footer { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 10px 22px; border-radius: 999px;
+    border: 1px solid var(--gold); font-weight: 700; font-size: 0.9rem;
+    z-index: 300; opacity: 0; pointer-events: none; transition: 0.25s;
+  }
+  .toast.show { opacity: 1; bottom: 28px; }
+
+  /* Footer */
+  footer {
+    background: var(--navy); color: #CBD5E1; text-align: center;
+    padding: 24px 18px; margin-top: 40px; border-top: 3px solid var(--gold); font-size: 0.9rem;
+  }
+
+  /* Print styles: exact 17 x 24 cm */
+  @page { size: 170mm 240mm; margin: 12mm; }
+  @media print {
+    .topbar, .controls, .p-actions, .fav-btn, .modal-backdrop, .toast, .tabs { display: none !important; }
+    .tab-panel { display: block !important; margin-bottom: 12px; break-inside: avoid; }
+    .p-card { break-inside: avoid; box-shadow: none; border: 1px solid #94A3B8; }
+    .hero { background: #0B1F3A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 10.5pt; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">TRAIN</span>
+      <span>دليل جيب المعلم</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#author">كلمة المؤلف</a>
+      <a href="#foundation">الفصل التأسيسي</a>
+      <a href="#train">إطار TRAIN</a>
+      <a href="#library">المكتبة (100 بطاقة)</a>
+      <button class="btn-top btn-gold" onclick="downloadFullPDF()">تنزيل PDF كامل</button>
+      <button class="btn-top" style="background:#1D4ED8;color:#fff;font-weight:700;" onclick="downloadWord()">تنزيل Word</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-pill">الإصدار المرجعي التفاعلي الموسّع · يعمل أوفلاين وأونلاين</div>
+    <h1>دليل جيب المعلم</h1>
+    <p>100 بطاقة تشغيلية جاهزة لهندسة الأوامر التعليمية وفق إطار TRAIN — من خطة الدرس إلى قياس الأثر والأخلاقيات</p>
+    <div class="hero-stats">
+      <div class="stat-box"><span class="stat-num">100</span><span class="stat-lbl">بطاقة تشغيلية</span></div>
+      <div class="stat-box"><span class="stat-num">14</span><span class="stat-lbl">مجموعة تخصصية</span></div>
+      <div class="stat-box"><span class="stat-num">5</span><span class="stat-lbl">ركائز لإطار TRAIN</span></div>
+    </div>
+    <div class="compat-bar">
+      تأليف: <span>شريف حمدان عرجه</span> · مدرب دولي معتمد &nbsp;|&nbsp; متوافق مع: <span>ChatGPT · Claude · Gemini</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <!-- Author -->
+  <section id="author" class="author-card">
+    <h3>كلمة المؤلف وتقديم الدليل</h3>
+    <p>يأتي هذا الإصدار التفاعلي الموسّع من <strong>«دليل جيب المعلم»</strong> ليكون رفيقك العملي داخل الغرفة الصفية وخارجها، سواءً عند فتحه مباشرة من جهازك دون اتصال بالإنترنت أو عبر رابط النشر الإلكتروني. يجمع الدليل بين التأصيل المعرفي للذكاء الاصطناعي في التعليم، وبين <strong>100 بطاقة تشغيلية</strong> مصاغة بدقة وفق إطار <strong>TRAIN</strong> القابل للتعبئة الحية والنسخ الفوري.</p>
+    <p class="author-sig">— شريف حمدان عرجه | مستشار ومدرب دولي متخصص بالتعليم المعزز بالذكاء الاصطناعي</p>
+  </section>
+
+  <!-- Foundational Chapter -->
+  <section id="foundation" style="margin-bottom:34px;">
+    <div class="section-head">
+      <h2>الفصل التأسيسي: مدخل إلى الذكاء الاصطناعي في التعليم</h2>
+      <p>شرح متسلسل يمهّد للاستخدام الواعي والآمن للبطاقات التشغيلية</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. مفهوم AI وتفرعاته</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. AI في التعليم وأهميته</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. التقليدي مقابل الذكي</button>
+      <button class="tab-btn" onclick="switchTab(3)">4. التوليدي وروبوتات الدردشة</button>
+    </div>
+    <div class="tab-panel active">
+      <h3 style="color:var(--navy);margin-bottom:8px;">مفهوم الذكاء الاصطناعي وتفرعاته</h3>
+      <p>الذكاء الاصطناعي هو منظومة تقنيات تمكّن الأنظمة الحاسوبية من محاكاة مهام معرفية كالفهم والتنبؤ والتوليد. وتشمل أبرز تفرعاته: <strong>تعلّم الآلة</strong> (تحليل الأنماط والبيانات)، <strong>التعلّم العميق</strong> (الشبكات العصبية المتعددة الطبقات)، <strong>معالجة اللغة الطبيعية</strong> (فهم النصوص العربية وتوليدها)، <strong>الرؤية الحاسوبية</strong> (تحليل الصور والرسوم)، و<strong>الذكاء الاصطناعي التوليدي</strong> (إنتاج نصوص وصور وأنشطة جديدة).</p>
+    </div>
+    <div class="tab-panel">
+      <h3 style="color:var(--navy);margin-bottom:8px;">الذكاء الاصطناعي في التعليم وأهميته</h3>
+      <p>لا يستبدل الذكاء الاصطناعي دور المعلم الإنساني، بل يحرره من العبء الروتيني المتكرر (كالتخطيط الأولي وتكييف النصوص وبناء بنوك الأسئلة) ليتفرغ للتوجيه التربوي، وبناء القيم، وملاحظة الفروق الفردية. ومن أبرز فوائده: <strong>تخصيص التعلم</strong> حسب سرعة كل طالب، <strong>تغذية راجعة فورية</strong>، و<strong>إثراء الموارد الصفية</strong> بتكلفة منخفضة.</p>
+    </div>
+    <div class="tab-panel">
+      <h3 style="color:var(--navy);margin-bottom:8px;">ضرورات الانتقال من التعليم التقليدي إلى التعليم الذكي</h3>
+      <table class="comp-table">
+        <thead><tr><th>المعيار</th><th>التعليم التقليدي</th><th>التعليم الذكي المعزز بـ AI</th></tr></thead>
+        <tbody>
+          <tr><td>دور المعلم</td><td>مصدر وحيد للمعلومة وناقل لها</td><td>مصمّم خبرات تعلّم وموجّه ومرشد</td></tr>
+          <tr><td>الفروق الفردية</td><td>محتوى موحّد لجميع الطلاب</td><td>مواد متمايزة ومكيّفة وفق مستوى كل متعلم</td></tr>
+          <tr><td>التقويم</td><td>اختبارات ختامية متأخرة</td><td>تقويم تشخيصي وتكويني مستمر وتغذية راجعة فورية</td></tr>
+          <tr><td>الجهد التحضيري</td><td>ساعات طويلة في الصياغة المتكررة</td><td>بطاقات تشغيلية سريعة مع مراجعة بشرية دقيقة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tab-panel">
+      <h3 style="color:var(--navy);margin-bottom:8px;">الذكاء التوليدي وروبوتات الدردشة وهندسة الأوامر</h3>
+      <p>تعتمد روبوتات الدردشة (مثل ChatGPT وClaude وGemini) على نماذج لغوية كبيرة تستجيب لجودة ما يُكتب لها. لذا فإن قاعدة العمل الذهبية في هذا الدليل هي: <strong>«كلما وضُحت بنية الأمر، ارتفعت دقة المخرج»</strong> — مع الالتزام الدائم بالتحقق العلمي وحماية خصوصية بيانات الطلاب.</p>
+    </div>
+  </section>
+
+  <!-- TRAIN Framework -->
+  <section id="train" style="margin-bottom:34px;">
+    <div class="section-head">
+      <h2>منهجية إطار TRAIN (خمس ركائز تشغيلية)</h2>
+      <p>البنية الموحّدة التي صيغت بها جميع البطاقات الـ 100 في هذا الدليل</p>
+    </div>
+    <div class="train-grid">
+      <div class="train-item"><div class="train-letter">T</div><div class="train-title">استهداف المهمة</div><div class="train-desc">الفعل المطلوب بدقة وهدفه التعليمي المباشر.</div></div>
+      <div class="train-item"><div class="train-letter">R</div><div class="train-title">تحديد الدور</div><div class="train-desc">الهوية التربوية أو التخصصية للنموذج.</div></div>
+      <div class="train-item"><div class="train-letter">A</div><div class="train-title">الجمهور وساحة العمل</div><div class="train-desc">الصف، المستوى، الموارد المتاحة، والقيود.</div></div>
+      <div class="train-item"><div class="train-letter">I</div><div class="train-title">التعليمات المتكاملة</div><div class="train-desc">الخطوات، النبرة، الضوابط، وشكل العرض.</div></div>
+      <div class="train-item"><div class="train-letter">N</div><div class="train-title">المخرج المطلوب</div><div class="train-desc">الصيغة النهائية ومواصفات التسليم.</div></div>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="library">
+    <div class="section-head">
+      <h2>مكتبة الـ 100 بطاقة تشغيلية</h2>
+      <p>ابحث أو صفِّ حسب المجموعة، ثم افتح البطاقة لتعبئة المتغيّرات بين الأقواس [ ] ونسخ الأمر الجاهز</p>
+    </div>
+
+    <div class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم البطاقة، رمزها (مثل PL1)، أو هدفها..." oninput="renderCards()">
+        <button class="btn-top btn-gold" onclick="exportNotes()">تصدير ملاحظاتي</button>
+      </div>
+      <div id="chipRow" class="chip-row"></div>
+      <div class="results-meta">
+        <span id="countText">عرض 100 بطاقة</span>
+        <span style="font-size:0.82rem;">تُحفظ المفضّلة والملاحظات تلقائياً في جهازك</span>
+      </div>
+    </div>
+
+    <div id="cardsGrid" class="cards-grid"></div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">×</button>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span id="mCode" class="p-code"></span>
+      
+    </div>
+    <h3 id="mTitle"></h3>
+    <p id="mGoal" style="color:var(--muted);font-size:0.93rem;"></p>
+
+    <div id="varsWrap" style="margin-top:12px;">
+      <strong style="font-size:0.88rem;color:var(--navy);">تعبئة المتغيّرات الحية (يتحدّث الأمر تلقائياً):</strong>
+      <div id="varsGrid" class="vars-grid"></div>
+    </div>
+
+    <strong style="font-size:0.88rem;color:var(--navy);display:block;margin-bottom:6px;">نص الأمر الجاهز على إطار TRAIN:</strong>
+    <div id="mPrompt" class="prompt-preview"></div>
+    <div id="mIndicator" class="indicator-box"></div>
+
+    <div style="margin-top:14px;">
+      <label style="font-size:0.88rem;font-weight:700;color:var(--navy);">ملاحظاتي الشخصية على هذه البطاقة:</label>
+      <textarea id="mNotes" class="notes-area" placeholder="دوّن تعديلاتك الناجحة أو ملاحظات التطبيق الصفي..." oninput="saveNote()"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-open" onclick="copyModalPrompt()">نسخ الأمر الجاهز</button>
+      <button class="btn-copy-sm" onclick="toggleFavCurrent()">إضافة / إزالة من المفضّلة</button>
+      <button class="btn-copy-sm" onclick="window.print()">طباعة</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  <strong>دليل جيب المعلم — 100 بطاقة تشغيلية على إطار TRAIN</strong><br>
+  إعداد وتأليف: شريف حمدان عرجه &nbsp;·&nbsp; يعمل أوفلاين (ملف HTML مستقل) وأونلاين
+</footer>
+
+<script>
+const GROUPS = [{"id": "PL", "name": "التخطيط والتحضير"}, {"id": "EX", "name": "الشرح والتبسيط"}, {"id": "AC", "name": "الأنشطة والتفاعل"}, {"id": "QU", "name": "الأسئلة"}, {"id": "AS", "name": "التقييم"}, {"id": "FB", "name": "التغذية الراجعة"}, {"id": "SP", "name": "دعم المتعلمين"}, {"id": "MG", "name": "إدارة الصف"}, {"id": "RS", "name": "البحوث والمشاريع"}, {"id": "VB", "name": "الوسائل البصرية"}, {"id": "CM", "name": "التواصل"}, {"id": "CT", "name": "المحتوى والمواد"}, {"id": "PD", "name": "التطوير المهني"}, {"id": "IM", "name": "الأخلاقيات والأثر"}];
+const CARDS = [{"id": "PL1", "group": "PL", "title": "خطة درس", "goal": "خطة حصة واحدة جاهزة للتنفيذ بأهداف قابلة للقياس.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة درس عن [الموضوع] لطلاب [الصف] في مادة [المادة]، مدتها [المدة] دقيقة.\nR — الدور: أنت مخطط تعليمي خبير في تصميم الحصص المدرسية.\nA — الجمهور وساحة العمل: طلاب [الصف] وعددهم [عدد الطلاب]، في قاعة متاحة فيها: [الموارد].\nI — التعليمات: تتضمن الخطة ثلاثة أهداف قابلة للقياس، وأربع مراحل (تهيئة، عرض، تطبيق، تقويم)، ونشاطاً لكل مرحلة، وتوزيعاً زمنياً؛ واعرضها في جدول من أربعة أعمدة: المرحلة، الوقت، النشاط، الأدوات.\nN — المخرجات: جدول الخطة، وقائمة الأدوات، وسؤال تحقق واحد لكل مرحلة.", "indicator": "ثلاثة أهداف تُقاس، ومجموع الأزمنة يساوي [المدة] بفارق لا يزيد على خمس دقائق."}, {"id": "PL2", "group": "PL", "title": "خطة وحدة أو فصل", "goal": "توزيع وحدة كاملة على أسابيع بنواتج وتقييمات.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة وحدة [الوحدة] في مادة [المادة] لطلاب [الصف] على [عدد الأسابيع] أسابيع، بواقع [عدد الحصص] حصص أسبوعياً.\nR — الدور: أنت مشرف مناهج خبير في التخطيط الفصلي.\nA — الجمهور وساحة العمل: طلاب [الصف]، والخطة تُسلَّم لإدارة المدرسة، والموارد المتاحة: [الموارد].\nI — التعليمات: توزّع الوحدة على أسابيع؛ ولكل أسبوع: النواتج، والمفاهيم، والنشاط، والتقييم، والواجب. أضف عموداً للتعديلات الطارئة، واجعل الأزمنة واقعية بلا حصص مزدحمة.\nN — المخرجات: جدول الوحدة الكامل، وقائمة التقويمات، وملاحظات التحضير.", "indicator": "كل أسبوع له ناتج وتقييم، ولا حصة بلا نشاط."}, {"id": "PL3", "group": "PL", "title": "نواتج التعلم والأهداف", "goal": "أهداف سلوكية تُقاس بمستويات تفكير متدرجة.", "isNew": false, "prompt": "T — المهمة: صُغ [عدد الأهداف] أهداف تعليمية لدرس [الموضوع] في مادة [المادة] لطلاب [الصف].\nR — الدور: أنت خبير قياس تربوي.\nA — الجمهور وساحة العمل: طلاب [الصف] بمستويات [المستوى]، والأهداف ستُستخدم في التخطيط والتقويم معاً.\nI — التعليمات: كل هدف يبدأ بفعل سلوكي قابل للقياس، ويحدد مستوى التفكير من [المستويات]، ومعيار الإتقان. تجنّب الأفعال الغامضة مثل «يفهم» و«يعرف» و«يستوعب».\nN — المخرجات: جدول: الهدف، الفعل، المستوى، معيار الإتقان، وكيف أقيسه.", "indicator": "كل هدف فيه فعل + مستوى + معيار قياس، بلا فعل غامض واحد."}, {"id": "PL4", "group": "PL", "title": "سيناريو حصة وتوزيع زمني", "goal": "سيناريو دقيقة بدقيقة مع نقاط انتقال واضحة.", "isNew": false, "prompt": "T — المهمة: اكتب سيناريو حصة عن [الموضوع] لطلاب [الصف] مدتها [المدة] دقيقة، دقيقة بدقيقة.\nR — الدور: أنت معلم خبير في إدارة زمن الحصة.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً في قاعة [الموارد]، ونمط الجلوس [نمط الجلوس].\nI — التعليمات: قسّم الزمن إلى مراحل؛ ولكل مرحلة: ما أقوله، وما يفعله الطلاب، وإشارة الانتقال، ونقطة تحقق. أضف خطة بديلة إن تأخر الوقت أو انتهى مبكراً.\nN — المخرجات: جدول زمني بالدقائق، ونص إشارات الانتقال، وخطة بديلة.", "indicator": "مجموع الدقائق يساوي [المدة]، ولكل مرحلة إشارة انتقال واحدة."}, {"id": "PL5", "group": "PL", "title": "حصة احتياطية لمعلم بديل", "goal": "حصة ينفّذها أي معلم دون تحضير مسبق.", "isNew": false, "prompt": "T — المهمة: أعدّ حصة احتياطية جاهزة عن [الموضوع] لطلاب [الصف] مدتها [المدة] دقيقة، ينفّذها معلم ليس متخصصاً في [المادة].\nR — الدور: أنت مصمم مواد تعليمية تُنفَّذ بسهولة.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً، ومعلم بديل لا يعرف المنهج، والموارد: [الموارد].\nI — التعليمات: اجعل الحصة مستقلة عن الحصص السابقة، وتتضمن: تعليمات مكتوبة للمعلم البديل، ونشاطاً لا يحتاج شرحاً طويلاً، وأسئلة مع إجاباتها، وخطة إن انتهى الوقت مبكراً.\nN — المخرجات: ورقة الحصة للطلاب، وورقة تعليمات للمعلم، ونموذج الإجابة.", "indicator": "يستطيع أي معلم تنفيذها دون تحضير ولا شرح من الزملاء."}, {"id": "PL6", "group": "PL", "title": "تخطيط الصف المقلوب", "goal": "تحويل جزء الشرح إلى محتوى منزلي وتخصيص الحصة للتطبيق.", "isNew": true, "prompt": "T — المهمة: صمّم خطة صف مقلوب لدرس [الموضوع] في مادة [المادة] لطلاب [الصف]، بمدة حصة [المدة] دقيقة.\nR — الدور: أنت مصمم تعليم مدمج وصفوف مقلوبة.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً، الموارد المنزلية: [الموارد].\nI — التعليمات: حدّد محتوى ما قبل الحصة (لا يتجاوز 7 دقائق)، وسؤال تحقق منزلياً، ثم أنشطة التطبيق والتعمّق داخل الحصة، وبديلاً للطلاب الذين لم يشاهدوا المحتوى.\nN — المخرجات: مهمة ما قبل الحصة + سيناريو الحصة + خطة البديل.", "indicator": "زمن التحضير المنزلي محدد، وتوجد خطة واضحة لمن لم يجهّز."}, {"id": "PL7", "group": "PL", "title": "دمج التخصصات (STEM/STEAM)", "goal": "ربط درس واحد بمادة ثانية ومشكلة واقعية.", "isNew": true, "prompt": "T — المهمة: صمّم درساً مدمجاً يربط [الموضوع] في مادة [المادة] بمادة [المادة الثانية] لطلاب [الصف].\nR — الدور: أنت خبير تصميم مناهج تكاملية.\nA — الجمهور وساحة العمل: طلاب [الصف]، مدة التنفيذ [المدة]، الموارد: [الموارد].\nI — التعليمات: انطلق من مشكلة واقعية واحدة، وحدّد مساهمة كل مادة، وأدوار الطلاب، وناتجاً ملموساً مشتركاً، ومعيار تقييم يعكس التكامل.\nN — المخرجات: بطاقة الدرس التكاملي + خريطة الربط + معيار التقييم.", "indicator": "مساهمة كل مادة واضحة ومرتبطة بالمشكلة نفسها."}, {"id": "PL8", "group": "PL", "title": "خطة مراجعة قبل الاختبار", "goal": "توزيع ذكي للمفاهيم الحرجة في حصة مراجعة.", "isNew": true, "prompt": "T — المهمة: أعدّ خطة مراجعة لوحدة [الوحدة] في مادة [المادة] لطلاب [الصف] خلال [المدة] دقيقة.\nR — الدور: أنت معلم خبير في المراجعة المركّزة.\nA — الجمهور وساحة العمل: طلاب [الصف] بمستويات [المستوى] قبل اختبار شامل.\nI — التعليمات: ركّز على أكثر المفاهيم صعوبة وأخطاء الطلاب الشائعة، واقسم الحصة إلى محطات مراجعة سريعة مع أوراق عمل قصيرة وأسئلة تحقق فورية.\nN — المخرجات: جدول المحطات + بطاقات الأسئلة + توصيات ليلة الاختبار.", "indicator": "تغطي الأخطاء الشائعة وتنتهي بسؤال تحقق لكل محطة."}, {"id": "EX1", "group": "EX", "title": "شرح مفهوم", "goal": "شرح متدرّج لمفهوم بمستوى الصف لا مستوى الكتاب.", "isNew": false, "prompt": "T — المهمة: اشرح [المفهوم] في مادة [المادة] لطالب في [الصف] لم يفهمه من قبل.\nR — الدور: أنت معلّم [المادة] متمكن من التبسيط.\nA — الجمهور وساحة العمل: طالب في [الصف] مستواه [المستوى]، والشرح سيُقرأ أو يُقال داخل الحصة.\nI — التعليمات: ابدأ بتشبيه واحد من الحياة اليومية، ثم شرحاً في ثلاث نقاط مرقمة، ثم مثالاً محلولاً خطوة بخطوة، ثم سؤال تحقق بإجابته. بلغة عربية سهلة، وبطول [طول الشرح]، ودون مصطلحات زائدة.\nN — المخرجات: شرح جاهز للعرض + المثال المحلول + سؤال التحقق.", "indicator": "تشبيه من واقع الطالب، ومثال محلول، وسؤال تحقق بإجابته."}, {"id": "EX2", "group": "EX", "title": "بنك تشبيهات", "goal": "خمسة تشبيهات من بيئة الطلاب لاختيار الأنسب.", "isNew": false, "prompt": "T — المهمة: ولّد خمسة تشبيهات مختلفة تشرح [المفهوم] لطلاب [الصف].\nR — الدور: أنت معلّم مبدع يجيد تقريب المفاهيم المجردة.\nA — الجمهور وساحة العمل: طلاب [الصف] من بيئة [بيئة الطلاب].\nI — التعليمات: لكل تشبيه: وصفه في سطرين، وميزته، وحدّه الذي قد يُفهم خطأً. تجنّب التشبيهات المستهلكة، واجعلها من خبرة الطالب اليومية.\nN — المخرجات: جدول: التشبيه، الميزة، الحدّ، ومناسبته للمستوى.", "indicator": "خمسة تشبيهات مختلفة، لكل واحد حدّ مذكور، ولا تشبيه مكرر."}, {"id": "EX3", "group": "EX", "title": "تبسيط نص صعب", "goal": "نص بمستوى قراءة أقل مع حفظ المعنى كاملاً.", "isNew": false, "prompt": "T — المهمة: بسّط النص التالي: [النص] لطلاب [الصف]، بحيث يصبح في حدود [عدد الكلمات] كلمة.\nR — الدور: أنت محرر تربوي متخصص في تبسيط النصوص.\nA — الجمهور وساحة العمل: طلاب [الصف] ومستوى قراءتهم [مستوى القراءة].\nI — التعليمات: حافظ على كل معلومة أساسية، واستبدل الكلمات الصعبة بمرادفات مألوفة، وقسّم الجمل الطويلة، وضع المصطلحات الجديدة في مسرد منفصل، ولا تُضف معلومات من عندك.\nN — المخرجات: النص المبسّط + مسرد المصطلحات + ثلاث أسئلة مساندة.", "indicator": "لا معلومة مفقودة، ولا كلمة صعبة بلا شرح في المسرد."}, {"id": "EX4", "group": "EX", "title": "معالجة مفهوم خاطئ", "goal": "كشف تصوّر خاطئ شائع وتصحيحه بمثال مضاد.", "isNew": false, "prompt": "T — المهمة: اشرح التصوّر الخاطئ التالي عن [المفهوم]: [التصور الخاطئ] لطلاب [الصف]، وصحّحه.\nR — الدور: أنت باحث في تعليم [المادة] يعرف أخطاء الطلاب الشائعة.\nA — الجمهور وساحة العمل: طلاب [الصف] يتبنّون هذا الخطأ فعلاً، ولديهم معرفة سابقة جزئية.\nI — التعليمات: بيّن سبب نشوء الخطأ، ثم افنده بمثال مضاد محسوس، ثم قدّم التفسير الصحيح في ثلاث خطوات، ثم سؤالاً تشخيصياً يكشف بقاء الخطأ.\nN — المخرجات: شرح الخطأ + المثال المضاد + التفسير الصحيح + السؤال التشخيصي.", "indicator": "لكل خطأ مثال مضاد واحد على الأقل، وسؤال يكشفه بعد الشرح."}, {"id": "EX5", "group": "EX", "title": "الشرح بثلاثة مستويات", "goal": "تقديم المفهوم ذاته بثلاثة عمق مختلفين في صفحة واحدة.", "isNew": true, "prompt": "T — المهمة: اشرح [المفهوم] في [المادة] لطلاب [الصف] بثلاثة مستويات: مبسّط، قياسي، ومتقدّم.\nR — الدور: أنت معلم خبير في التعليم المتمايز.\nA — الجمهور وساحة العمل: صف يضم طلاباً بمستويات متباينة.\nI — التعليمات: استخدم نفس المثال المركزي في المستويات الثلاثة مع تدرّج الدقة والمصطلحات، واكتب سؤال تحقق واحداً لكل مستوى.\nN — المخرجات: جدول مقارنة المستويات الثلاثة + أسئلة التحقق.", "indicator": "ثلاث صيغ متدرجة واضحة الفارق مع حفظ دقة المفهوم."}, {"id": "EX6", "group": "EX", "title": "سرد قصصي تعليمي", "goal": "تحويل مفهوم مجرد إلى قصة قصيرة تعلق في الذاكرة.", "isNew": true, "prompt": "T — المهمة: حوّل مفهوم [المفهوم] لطلاب [الصف] إلى قصة تعليمية قصيرة لا تتجاوز [عدد الكلمات] كلمة.\nR — الدور: أنت كاتب قصص تعليمية للأطفال واليافعين.\nA — الجمهور وساحة العمل: طلاب [الصف] في بداية تقديم الدرس.\nI — التعليمات: ابنِ القصة حول مشكلة يواجهها بطل من عمر الطلاب، ويكون المفهوم العلمي مفتاح الحل. اختم بسؤال نقاش يربط القصة بالدرس.\nN — المخرجات: نص القصة + جملة الربط بالدرس + سؤال النقاش.", "indicator": "قصة مشوّقة، دقة علمية كاملة، وسؤال ربط واضح."}, {"id": "EX7", "group": "EX", "title": "مثال واقعي من البيئة المحلية", "goal": "ربط الدرس بمشاهد من حياة الطالب اليومية.", "isNew": true, "prompt": "T — المهمة: قدّم أربعة أمثلة تطبيقية واقعية لمفهوم [المفهوم] من بيئة [بيئة الطلاب] لطلاب [الصف].\nR — الدور: أنت خبير ربط المناهج بالحياة اليومية.\nA — الجمهور وساحة العمل: طلاب [الصف] يتساءلون: أين نستخدم هذا؟\nI — التعليمات: لكل مثال: الوصف القصير، وكيف يظهر المفهوم فيه، وسؤال استقصائي يطرحه المعلم.\nN — المخرجات: قائمة الأمثلة الأربعة + الأسئلة الاستقصائية.", "indicator": "أربعة أمثلة من واقع الطالب بلا تعميمات أكاديمية جافة."}, {"id": "AC1", "group": "AC", "title": "نشاط صفي تفاعلي", "goal": "نشاط قصير يُشرك كل الطلاب داخل الحصة.", "isNew": false, "prompt": "T — المهمة: صمّم نشاطاً صفياً تفاعلياً عن [الموضوع] لطلاب [الصف] مدته [المدة] دقيقة.\nR — الدور: أنت مصمم أنشطة تعلم نشط.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً في قاعة فيها [الموارد].\nI — التعليمات: اجعل كل طالب مشاركاً لا متفرجاً، وحدّد الأدوار والقواعد وإشارة البداية والتوقف، واربط النشاط بناتج تعلم واحد، وأضف نسخة أخف إن ضاق الوقت.\nN — المخرجات: وصف النشاط خطوة بخطوة + القواعد + المواد + طريقة المتابعة.", "indicator": "كل طالب له دور، والنشاط ينتهي بناتج ملموس في الزمن المحدد."}, {"id": "AC2", "group": "AC", "title": "لعبة أو مسابقة صفية", "goal": "تحويل المحتوى إلى لعبة بأسئلة ونقاط.", "isNew": false, "prompt": "T — المهمة: حوّل محتوى [المحتوى] إلى لعبة صفية لطلاب [الصف] بين [عدد الفرق] فرق في [المدة] دقيقة.\nR — الدور: أنت مصمم ألعاب تعليمية.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً في مجموعات، والموارد: [الموارد].\nI — التعليمات: حدّد قواعد اللعبة في خمس نقاط، ونظام النقاط والعقوبات، ونوع الأسئلة [نوع الأسئلة]، وترتيب الجولات، وطريقة الفوز، وتجنّب إحراج الخاسرين.\nN — المخرجات: قواعد اللعبة + بطاقات الأسئلة مع الإجابات + نظام النقاط.", "indicator": "قواعد مفهومة في دقيقة، وكل سؤال له إجابة، ولا فريق يُحرج."}, {"id": "AC3", "group": "AC", "title": "مهمة أداء أو مشروع", "goal": "مهمة أصيلة تقيس التطبيق لا الحفظ.", "isNew": false, "prompt": "T — المهمة: صمّم مهمة أداء عن [الموضوع] لطلاب [الصف] ينفّذها كل [عدد أفراد المجموعة] طلاب معاً في [المدة].\nR — الدور: أنت مصمم تقييم أداء.\nA — الجمهور وساحة العمل: طلاب [الصف]، والموارد: [الموارد]، والمهمة تُنفَّذ داخل المدرسة.\nI — التعليمات: اجعل المهمة قريبة من واقع الطالب، ولها مخرج ملموس، وخطوات واضحة، ومعايير جودة معلنة مسبقاً، ونموذجاً مبسطاً للعمل المقبول.\nN — المخرجات: بطاقة المهمة + الخطوات + معايير الجودة + سلم تقييم مبسط.", "indicator": "المهمة تُقاس بمعايير معلنة قبل التنفيذ، ولها مخرج ملموس."}, {"id": "AC4", "group": "AC", "title": "عمل تعاوني وتوزيع أدوار", "goal": "تقسيم عمل المجموعات بأدوار تمنع التهميش.", "isNew": false, "prompt": "T — المهمة: وزّع العمل التعاوني في مهمة [المهمة] على مجموعات من [عدد أفراد المجموعة] طلاب.\nR — الدور: أنت خبير تعلم تعاوني.\nA — الجمهور وساحة العمل: مجموعات متباينة المستوى، والموارد: [الموارد].\nI — التعليمات: حدّد [الأدوار المطلوبة] ومسؤوليات كل دور، ونموذج تناوب يمنع استحواذ طالب واحد، وإشارات متابعة للمعلم، ومحفّزاً لكل عضو.\nN — المخرجات: بطاقات الأدوار + جدول التناوب + قائمة متابعة المعلم.", "indicator": "كل عضو له دور مكتوب، والتناوب يضمن ألا يعمل عضو مرتين متتاليتين."}, {"id": "AC5", "group": "AC", "title": "محطات التعلم (Learning Stations)", "goal": "تنظيم الصف إلى محطات متنوّعة الأنشطة.", "isNew": true, "prompt": "T — المهمة: صمّم أربع محطات تعلم لدرس [الموضوع] لطلاب [الصف] في [المدة] دقيقة.\nR — الدور: أنت مصمم بيئات تعلم نشط.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً ينتقلون بين المحطات بوقت متساوٍ.\nI — التعليمات: خصص لكل محطة مهارة مختلفة (قراءة، تطبيق، تحليل بصري، نقاش)، واكتب تعليمات البطاقة لكل محطة، وإشارة التبديل.\nN — المخرجات: بطاقات المحطات الأربع + جدول التناوب الزمني.", "indicator": "أربع محطات متوازنة الزمن ومستقلة التعليمات."}, {"id": "AC6", "group": "AC", "title": "لعب الأدوار والمناظرة", "goal": "مناقشة موضوع جدلي من وجهتي نظر.", "isNew": true, "prompt": "T — المهمة: صمّم سيناريو مناظرة أو لعب أدوار حول [الموضوع] لطلاب [الصف] في [المدة] دقيقة.\nR — الدور: أنت مدرب حوار وتفكير ناقد.\nA — الجمهور وساحة العمل: مجموعتان متناظرتان ولجنة تحكيم طلابية.\nI — التعليمات: حدّد القضية بوضوح، وبطاقة كل دور وحججه المبدئية، وقواعد الحوار الاحترامي، ونموذج تقييم اللجنة.\nN — المخرجات: وثيقة المناظرة + بطاقات الأدوار + معايير التحكيم.", "indicator": "توازن الحجج وقواعد واضحة تمنع الجدل الشخصي."}, {"id": "AC7", "group": "AC", "title": "تعلم قائم على المشكلات (PBL)", "goal": "انطلاق الدرس من مشكلة مفتوحة تتطلب حلاً مبتكراً.", "isNew": true, "prompt": "T — المهمة: صمّم سيناريو تعلم قائم على المشكلات عن [الموضوع] لطلاب [الصف] خلال [المدة].\nR — الدور: أنت مصمم مناهج استقصائية.\nA — الجمهور وساحة العمل: مجموعات طلابية صغيرة بموارد: [الموارد].\nI — التعليمات: ابدأ بسيناريو مشكلة واقعية، ثم أسئلة موجهة للبحث، ومراحل الحل، ومعايير عرض الحل المقترح.\nN — المخرجات: بطاقة المشكلة + خطوات البحث + معايير العرض.", "indicator": "مشكلة مفتوحة بلا إجابة وحيدة جاهزة."}, {"id": "QU1", "group": "QU", "title": "بنك أسئلة متدرّج", "goal": "أسئلة تغطي مستويات التفكير مع مفاتيح الإجابة.", "isNew": false, "prompt": "T — المهمة: ولّد [عدد الأسئلة] سؤالاً عن [الموضوع] لطلاب [الصف]، موزعة على المستويات: [المستويات].\nR — الدور: أنت مصمم أسئلة تعليمية.\nA — الجمهور وساحة العمل: طلاب [الصف]، والأسئلة ستُستخدم في [الاستخدام].\nI — التعليمات: لكل سؤال: الإجابة النموذجية، ومستواه، وزمن الإجابة المتوقع. اعرضها في جدول، وتجنّب الأسئلة المكرّرة الصياغة، ولا سؤال يعتمد على الحفظ وحده.\nN — المخرجات: جدول: السؤال، المستوى، الإجابة، الزمن.", "indicator": "ثلاثة مستويات على الأقل، وإجابة نموذجية لكل سؤال."}, {"id": "QU2", "group": "QU", "title": "أسئلة تفكير عليا", "goal": "سلسلة أسئلة متصاعدة تدفع للتحليل والاستنتاج.", "isNew": false, "prompt": "T — المهمة: صُغ [عدد الأسئلة] أسئلة تفكير عليا عن [المفهوم] لطلاب [الصف]، مرتبة من الأسهل إلى الأعمق.\nR — الدور: أنت مدرّب على مهارات التفكير الناقد.\nA — الجمهور وساحة العمل: طلاب [الصف] لديهم المعرفة الأساسية بالمفهوم.\nI — التعليمات: اجعل كل سؤال مبنياً على إجابة سابقه، واستخدم أفعال: حلّل، قارن، استنتج، احكم، اقترح بديلاً. أضف لكل سؤال إجابة محتملة وسؤال متابعة يكشف عمق الفهم.\nN — المخرجات: قائمة الأسئلة المتصاعدة + الإجابات المحتملة + أسئلة المتابعة.", "indicator": "لا سؤال يُجاب بنعم أو لا، وكل سؤال يبني على سابقه."}, {"id": "QU3", "group": "QU", "title": "أسئلة تشخيصية قبلية", "goal": "قياس المتطلبات السابقة قبل بدء الدرس.", "isNew": false, "prompt": "T — المهمة: أعدّ أسئلة تشخيصية قصيرة تقيس جاهزية طلاب [الصف] لدرس [الموضوع]، من حيث المتطلبات: [المتطلبات السابقة].\nR — الدور: أنت خبير تقويم تشخيصي.\nA — الجمهور وساحة العمل: طلاب [الصف]، والوقت المتاح للاختبار القصير [المدة] دقائق.\nI — التعليمات: اجعل الأسئلة 5 إلى 8، لكل سؤال إجابة صحيحة واحدة واضحة، ورتّبها من الأسهل، وأضف لكل متطلب سؤالاً واحداً على الأقل، ثم حدّد عتبة الحكم.\nN — المخرجات: ورقة تشخيص + مفتاح + جدول تفسير النتائج وقرار التدريس.", "indicator": "لكل متطلب سؤال، وعتبة حكم مكتوبة تحدد: أكمل أو أعِد التأسيس."}, {"id": "QU4", "group": "QU", "title": "تذكرة خروج", "goal": "ثلاثة أسئلة تقيس فهم الحصة في دقيقتين.", "isNew": false, "prompt": "T — المهمة: اكتب تذكرة خروج من [عدد الأسئلة] أسئلة تقيس هدف حصة: [هدف الحصة] لطلاب [الصف].\nR — الدور: أنت معلم يجمع بيانات سريعة بعد كل حصة.\nA — الجمهور وساحة العمل: طلاب [الصف] في آخر دقيقتين من الحصة، بلا أجهزة.\nI — التعليمات: اجعل الأسئلة قصيرة تكتب في سطر أو سطرين، واحداً عن الفهم، وواحداً عن التطبيق، وواحداً عن نقطة غامضة، وأضف معيار تصنيف سريع في ثلاث خانات.\nN — المخرجات: ورقة تذكرة صغيرة + معيار تصنيف + قرار الغد.", "indicator": "تُجمع في دقيقتين، وتصنّف الطلاب في ثلاث خانات بلا تصحيح طويل."}, {"id": "QU5", "group": "QU", "title": "أسئلة الطلاب المتوقعة وإجاباتها", "goal": "تحضير إجابات دقيقة لأكثر ما قد يسأله الطلاب.", "isNew": false, "prompt": "T — المهمة: توقّع [عدد الأسئلة] سؤالاً سيسألها طلاب [الصف] عن [الموضوع]، وأجب عنها.\nR — الدور: أنت معلم متمرس يعرف أسئلة الطلاب المتكررة.\nA — الجمهور وساحة العمل: طلاب [الصف] بمستوى [المستوى]، والأسئلة قد تُطرح أمام الصف.\nI — التعليمات: رتّب الأسئلة من الأكثر احتمالاً، ولكل سؤال: إجابة قصيرة دقيقة، وإجابة موسّعة للطالب المتقدم، وصياغة مبسطة للطالب المتعثر، وتنبيه للأخطاء الشائعة في الفهم.\nN — المخرجات: جدول: السؤال، الإجابة المختصرة، الموسّعة، المبسطة، التحذير.", "indicator": "ثلاث صيغ إجابة لكل سؤال، ولا إجابة بلا تحقق علمي."}, {"id": "QU6", "group": "QU", "title": "أسئلة سقراطية للحوار", "goal": "إدارة حوار صفي عميق بالأسئلة لا بالإملاء.", "isNew": true, "prompt": "T — المهمة: صمّم سلسلة من [عدد الأسئلة] أسئلة سقراطية حول [المفهوم] لطلاب [الصف].\nR — الدور: أنت ميسّر حوار فلسفي وتربوي.\nA — الجمهور وساحة العمل: حلقة نقاش صفية مدتها [المدة] دقيقة.\nI — التعليمات: نوّع الأسئلة بين التوضيح، واختبار الافتراضات، والبحث عن الأدلة، واستكشاف البدائل، والنتائج.\nN — المخرجات: قائمة الأسئلة مصنفة مع إرشاد لكيفية إدارة الصمت.", "indicator": "لا أسئلة إيحائية توجّه لإجابة واحدة جاهزة."}, {"id": "QU7", "group": "QU", "title": "أسئلة ربط بحياتي اليومية", "goal": "تحويل المفاهيم إلى أسئلة تطبيقية معاشة.", "isNew": true, "prompt": "T — المهمة: اكتب [عدد الأسئلة] أسئلة تربط درس [الموضوع] بحياة طلاب [الصف] اليومية.\nR — الدور: أنت معلم يركّز على المعنى والقيمة العملية للتعلم.\nA — الجمهور وساحة العمل: طلاب [الصف] من بيئة [بيئة الطلاب].\nI — التعليمات: اجعل كل سؤال موقفاً حقيقياً يتخذ فيه الطالب قراراً أو يفسّر ظاهرة باستخدام مفهوم الدرس.\nN — المخرجات: الأسئلة + المفتاح التفسيري لكل سؤال.", "indicator": "كل سؤال يتضمن موقفاً واقعياً ملموساً."}, {"id": "QU8", "group": "QU", "title": "أسئلة مقالية مفتوحة النهاية", "goal": "صياغة أسئلة تتيح الإبداع والتعليل المنطقي.", "isNew": true, "prompt": "T — المهمة: صُغ [عدد الأسئلة] أسئلة مقالية مفتوحة عن [الموضوع] لطلاب [الصف].\nR — الدور: أنت خبير قياس للمهارات العليا.\nA — الجمهور وساحة العمل: تقويم فصلي أو نشاط منزلي عميق.\nI — التعليمات: أرفق بكل سؤال عناصر الإجابة المقبولة، ودرجات كل عنصر، وتحذيراً من الإجابات الإنشائية الفارغة.\nN — المخرجات: الأسئلة + دليل التصحيح المبسّط.", "indicator": "معايير تصحيح واضحة تمنع التحيز الذاتي."}, {"id": "AS1", "group": "AS", "title": "اختبار قصير", "goal": "ورقة اختبار جاهزة بمفتاح وتوزيع درجات.", "isNew": false, "prompt": "T — المهمة: صمّم اختباراً قصيراً عن [الموضوع] لطلاب [الصف] في [المدة] دقيقة، بعدد [عدد الأسئلة] سؤالاً من نوع [نوع الأسئلة].\nR — الدور: أنت مصمم تقييم تربوي.\nA — الجمهور وساحة العمل: طلاب [الصف]، والاختبار يُطبع على ورقة واحدة.\nI — التعليمات: وزّع الأسئلة على مستويات التفكير، وحدّد درجة كل سؤال، واكتب التعليمات بلغة الطالب، واجعل الترتيب من الأسهل، وأضف مفتاح تصحيح كاملاً وتوزيع درجات مجموعها واضح.\nN — المخرجات: ورقة الاختبار + مفتاح التصحيح + توزيع الدرجات.", "indicator": "مجموع الدرجات محدد، ومفتاح تصحيح لكل سؤال، وورقة واحدة."}, {"id": "AS2", "group": "AS", "title": "روبريك تقييم", "goal": "معايير ومستويات تحكم على العمل لا على الطالب.", "isNew": false, "prompt": "T — المهمة: ابنِ روبريك لتقييم [المهمة] وفق المعايير: [المعايير]، بـ[عدد المستويات] مستويات.\nR — الدور: أنت خبير تقييم أداء.\nA — الجمهور وساحة العمل: يستخدمه عدة معلمين على أعمال [عدد الطلاب] طالباً.\nI — التعليمات: اجعل الأوصاف سلوكية قابلة للملاحظة، بلا صفات شخصية، وأضف وزناً لكل معيار بمجموع 100%، ووصفاً لكل مستوى في كل معيار، ونموذج درجة سريع.\nN — المخرجات: جدول معايير × مستويات + الأوزان + نموذج الدرجة.", "indicator": "أوصاف سلوكية، وأوزان مجموعها 100%، ونموذج درجة في صفحة."}, {"id": "AS3", "group": "AS", "title": "بنك بنود اختيار من متعدد", "goal": "بنود بمشتّتات معقولة تقيس الفهم لا الحفظ.", "isNew": false, "prompt": "T — المهمة: ولّد [عدد البنود] بنداً من نوع الاختيار من متعدد في [المحتوى] لطلاب [الصف]، بـ[عدد البدائل] بدائل لكل بند.\nR — الدور: أنت خبير قياس.\nA — الجمهور وساحة العمل: البنود ستُستخدم في [الاستخدام]، ومستوى الطلاب [المستوى].\nI — التعليمات: اجعل المشتّتات معقولة ومبنية على أخطاء شائعة، ولا إجابة صحيحة إلا واحدة، وتجنّب النفي المزدوج و«كل ما سبق»، ونوّع موضع الإجابة الصحيحة، وأضف لكل بند مستواه ومفتاحه.\nN — المخرجات: البنود + المفتاح + مستوى كل بند + الأخطاء التي يكشفها كل مشتّت.", "indicator": "مشتّت واحد على الأقل لكل خطأ شائع، ومواضع الإجابات موزعة."}, {"id": "AS4", "group": "AS", "title": "جدول مواصفات", "goal": "توزيع بنود الاختبار على النواتج والمستويات.", "isNew": false, "prompt": "T — المهمة: أعدّ جدول مواصفات لاختبار وحدة [الوحدة] التي دُرست في [عدد الحصص] حصة، بعدد [عدد البنود] بنداً.\nR — الدور: أنت خبير قياس ومشرف اختبارات.\nA — الجمهور وساحة العمل: الاختبار سيقيس نواتج الوحدة كاملة، والأوزان: [الأوزان].\nI — التعليمات: وزّع البنود على النواتج بحسب عدد الحصص، ثم على مستويات التفكير، وأظهر النسبة والعدد، وتأكد أن كل ناتج له بنود كافية، ولا ناتج مهمل.\nN — المخرجات: مصفوفة: الناتج × المستوى × عدد البنود × النسبة.", "indicator": "مجموع البنود مطابق للعدد المطلوب، ولا ناتج بلا بنود."}, {"id": "AS5", "group": "AS", "title": "نموذج تقييم ذاتي للطالب", "goal": "تعويد الطالب على مراجعة عمله قبل التسليم.", "isNew": true, "prompt": "T — المهمة: صمّم قائمة تقييم ذاتي لطلاب [الصف] لمهمة [المهمة].\nR — الدور: أنت خبير تقويم للتعلم.\nA — الجمهور وساحة العمل: يملأها الطالب بنفسه قبل تسليم العمل.\nI — التعليمات: اكتب 6 إلى 8 عبارات بضمير المتكلم (تأكدتُ من...) بلغة بسيطة، مع خانات (أتممتُ / يحتاج تعديلاً) وسؤال تأملي واحد في النهاية.\nN — المخرجات: بطاقة تقييم ذاتي جاهزة للطباعة.", "indicator": "لغة مناسبة لعمر الطالب وخانات عملية واضحة."}, {"id": "AS6", "group": "AS", "title": "بطاقة تقييم الأقران", "goal": "مراجعة موضوعية ومهذّبة لأعمال الزملاء.", "isNew": true, "prompt": "T — المهمة: صمّم بطاقة تقييم أقران لنشاط [المهمة] لطلاب [الصف].\nR — الدور: أنت معلم يبني ثقافة النقد البنّاء.\nA — الجمهور وساحة العمل: يتبادل الطلاب أعمالهم للمراجعة قبل التسليم النهائي.\nI — التعليمات: استخدم قاعدة (نجمتان وأمنية)، وثلاثة معايير محددة من المنهج، وتعليمات تمنع التعليقات الشخصية الجارحة.\nN — المخرجات: بطاقة قصيرة قابلة للقص + تعليمات الاستخدام.", "indicator": "خالية من التقييم الرقمي القاسي ومركّزة على التحسين."}, {"id": "AS7", "group": "AS", "title": "ملف الإنجاز (Portfolio)", "goal": "بناء معايير متابعة تطور الطالب طوال الفصل.", "isNew": true, "prompt": "T — المهمة: صمّم هيكل ملف إنجاز فصلي لمادة [المادة] لطلاب [الصف].\nR — الدور: أنت خبير تقويم بديل وأصيل.\nA — الجمهور وساحة العمل: ملف ورقي أو رقمي يجمعه الطالب خلال الفصل.\nI — التعليمات: حدّد الأقسام المطلوبة (أفضل عمل، عمل أظهر تحسناً، تأمل ذاتي)، ومعايير الاختيار، وموعد كل مراجعة، وروبريك مبسطاً للتقييم النهائي.\nN — المخرجات: دليل الملف للطالب + جدول المواعيد + روبريك التقييم.", "indicator": "يتضمن عنصر التأمل الذاتي وتطور الأداء عبر الزمن."}, {"id": "FB1", "group": "FB", "title": "ملاحظة فردية", "goal": "ملاحظة قصيرة توجّه الطالب: قوة، خطأ، خطوة.", "isNew": false, "prompt": "T — المهمة: اكتب ملاحظة تغذية راجعة لهذه الإجابة: [إجابة الطالب]، وفق معيار: [المعيار].\nR — الدور: أنت معلّم خبير في التغذية الراجعة البنّاءة.\nA — الجمهور وساحة العمل: طالب في [الصف]، والملاحظة ستُسلَّم مكتوبة، وطولها [طول الملاحظة].\nI — التعليمات: اجعلها ثلاثة أسطر: ما أحسنه، وخطأ محدداً واحداً، وخطوة واحدة يفعلها الآن. ابدأ بالثناء الصادق، واستخدم صيغة إرشادية لا حاكمة، ولا تذكر اسم الطالب.\nN — المخرجات: ثلاثة أسطر جاهزة للتسليم.", "indicator": "ثلاثة عناصر لا أكثر، وخطأ واحد محدد، وخطوة قابلة للتنفيذ اليوم."}, {"id": "FB2", "group": "FB", "title": "تصحيح إجابة مفتوحة", "goal": "درجة مبرَّرة مع تعليق يشرح سبب الدرجة.", "isNew": false, "prompt": "T — المهمة: صحّح إجابة الطالب هذه: [إجابة الطالب] على السؤال: [السؤال]، وفق الروبريك: [الروبريك].\nR — الدور: أنت مصحح خبير وعادل.\nA — الجمهور وساحة العمل: التصحيح سيُعاد للطالب، ويجب أن يفهم سبب درجته.\nI — التعليمات: حدّد الدرجة، واذكر الدليل من الإجابة على كل معيار، واشرح سبب فقدان الدرجات بلغة واضحة، ثم سطراً واحداً يوضح كيف يستحق الدرجة الكاملة.\nN — المخرجات: الدرجة + تبرير لكل معيار + تعليق تحسيني.", "indicator": "كل درجة مبرَّرة بدليل من نص الإجابة، ولا حكم بلا سبب."}, {"id": "FB3", "group": "FB", "title": "تغذية راجعة جماعية", "goal": "معالجة الأخطاء الشائعة أمام الصف في عشر دقائق.", "isNew": false, "prompt": "T — المهمة: خطّط لجلسة تغذية راجعة جماعية تعالج الأخطاء التالية: [الأخطاء المرصودة] لطلاب [الصف] في [المدة] دقائق.\nR — الدور: أنت معلم يعالج أخطاء الصف دون إحراج أحد.\nA — الجمهور وساحة العمل: الصف كامل، والأخطاء متكررة عند أكثر من ثلث الطلاب.\nI — التعليمات: اعرض الخطأ بلا نسبة لصاحبه، واطلب من الطلاب اكتشافه، ثم مثالاً مضاداً، ثم تمريناً فورياً قصيراً، وأخفِ الأسماء تماماً.\nN — المخرجات: خطة الجلسة بالدقائق + الأمثلة + التمرين الفوري.", "indicator": "لا اسم طالب في العرض، ولكل خطأ مثال مضاد وتمرين فوري."}, {"id": "FB4", "group": "FB", "title": "تعليق على مشروع أو أداء", "goal": "تعليق بنّاء على عمل مركّب قابل للتحسين.", "isNew": false, "prompt": "T — المهمة: اكتب تعليقاً على مشروع [وصف المشروع] وفق المعايير: [المعايير].\nR — الدور: أنت محكّم تربوي بنّاء.\nA — الجمهور وساحة العمل: التعليق سيُسلَّم لفريق من [عدد أفراد المجموعة] طلاب.\nI — التعليمات: ابدأ بما نجح فعلاً، ثم بأهم تحسينين فقط مرتبين بالأثر، واقترح لكل تحسين خطوة محددة، واختم بسؤال يدفع الفريق للتفكير في نسخته القادمة.\nN — المخرجات: تعليق من 5 إلى 7 أسطر + خطوتان محددتان + سؤال ختامي.", "indicator": "تحسينان فقط مرتبان بالأثر، ولكل تحسين خطوة محددة."}, {"id": "FB5", "group": "FB", "title": "بنك عبارات تشجيعية نوعية", "goal": "بدائل دقيقة لـ «ممتاز» و«أحسنت» تصف الجهد.", "isNew": true, "prompt": "T — المهمة: ولّد 15 عبارة تغذية راجعة تشجيعية مرتبطة بالجهد والاستراتيجية لمادة [المادة] لطلاب [الصف].\nR — الدور: أنت أخصائي علم نفس تربوي.\nA — الجمهور وساحة العمل: تعليقات مكتوبة على دفاتر الطلاب أو شفهية داخل الحصة.\nI — التعليمات: تجنّب المدح العام للذكاء الثابت، وركّز على وصف الخطوة الصحيحة أو المثابرة.\nN — المخرجات: جدول يصنّف العبارات حسب الموقف (بداية صحيحة، تصحيح خطأ، عمل متقن).", "indicator": "كل عبارة تصف سلوكاً أو استراتيجية محددة."}, {"id": "FB6", "group": "FB", "title": "تغذية راجعة صوتية (سكريبت)", "goal": "نص قصير (30 ثانية) لتسجيل صوتي موجّه للطالب.", "isNew": true, "prompt": "T — المهمة: اكتب نصاً لتعليق صوتي مدته 30 ثانية حول عمل طالب في [المهمة] يتضمن: [الأخطاء المرصودة].\nR — الدور: أنت معلم يعتمد التواصل الصوتي الدافئ والواضح.\nA — الجمهور وساحة العمل: رسالة صوتية عبر المنصة التعليمية للطالب.\nI — التعليمات: نبرة إنسانية مشجعة، إشارة واحدة للقوة، ونقطة تحسين واحدة، ودعوة واضحة للتعديل.\nN — المخرجات: نص الإلقاء مضبوطاً بزمن القراءة.", "indicator": "يُقرأ بهدوء في 25–35 ثانية."}, {"id": "FB7", "group": "FB", "title": "مراجعة مسودة أولى", "goal": "توجيه الطالب لتحسين المسودة قبل التقييم النهائي.", "isNew": true, "prompt": "T — المهمة: راجع هذه المسودة الأولى لموضوع [الموضوع]: [النص] لطالب في [الصف].\nR — الدور: أنت محرر تربوي داعم لا يُصحّح بدلاً من الطالب.\nA — الجمهور وساحة العمل: مرحلة ما قبل التسليم النهائي.\nI — التعليمات: لا تعد كتابة النص. قدّم ثلاث ملاحظات هيكلية (وضوح الفكرة، الترتيب، الدليل) وأسئلة تساعد الطالب على تعديل نصه بنفسه.\nN — المخرجات: قائمة الملاحظات الثلاث + الأسئلة التوجيهية.", "indicator": "لا يعيد كتابة النص نيابة عن الطالب."}, {"id": "SP1", "group": "SP", "title": "خطة دعم لمتعثر", "goal": "خطة قصيرة تعالج فجوة محددة لا كل المنهج.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة دعم لطالب في [الصف والمادة] فجوته: [الفجوة]، خلال [المدة].\nR — الدور: أنت معلم دعم تعليمي.\nA — الجمهور وساحة العمل: طالب واحد أو مجموعة صغيرة، والموارد: [الموارد]، والدعم يُنفَّذ داخل المدرسة أو البيت.\nI — التعليمات: استهدف المهارة الناقصة وحدها، وحدّد ثلاث خطوات تدريسية متدرجة، وتمريناً قصيراً لكل خطوة، ومقياس تقدم أسبوعياً، وخطة إن لم يتحسن بعد أسبوعين.\nN — المخرجات: خطة أسبوعين + تمارين + نموذج متابعة.", "indicator": "هدف واحد قابل للقياس، ومتابعة أسبوعية، وقرار بعد أسبوعين."}, {"id": "SP2", "group": "SP", "title": "إثراء للمتفوقين", "goal": "مهمة تحدٍّ تمنع الملل وتوسّع التعلم.", "isNew": false, "prompt": "T — المهمة: صمّم مهمة إثراء عن [الموضوع] لطلاب [الصف] المتفوقين، تُنفَّذ في [المدة].\nR — الدور: أنت مصمم مناهج إثرائية.\nA — الجمهور وساحة العمل: طلاب أتقنوا الأساس، ويعملون أحياناً فردياً وأحياناً في ثنائيات، والموارد: [الموارد].\nI — التعليمات: اجعل المهمة مفتوحة النهاية، وتحتاج بحثاً أو تصميماً أو حلاً لمسألة واقعية، مع مسارين للعمل، ومعايير تقييم تركز على التفكير لا الكم، وتحذير من أن تُصبح عبئاً إضافياً.\nN — المخرجات: بطاقة المهمة + المسارَان + معايير التقييم.", "indicator": "مهمة مفتوحة النهاية، ومسارَان مختلفان، وتقييم للتفكير."}, {"id": "SP3", "group": "SP", "title": "تكييف نص لصعوبات التعلم", "goal": "نص مكيّف لحاجات القراءة أو اللغة الثانية.", "isNew": false, "prompt": "T — المهمة: كيّف النص التالي: [النص] لطالب [الصف] لديه [الحاجة]، بحيث لا يتجاوز [عدد الكلمات].\nR — الدور: أنت أخصائي تعليم خاص.\nA — الجمهور وساحة العمل: طالب يحتاج جملاً أقصر وخطاً أوضح ودعماً بصرياً.\nI — التعليمات: قسّم الجمل، واجعل كل فكرة في سطر، وأضف مسرداً مصوّراً للمصطلحات، وسؤالاً مسانداً بعد كل فقرة، وحافظ على المعلومة الأساسية كاملة.\nN — المخرجات: النص المكيّف + المسرد + الأسئلة المساندة.", "indicator": "جملة واحدة لكل فكرة، ومسرد لكل مصطلح، ولا معلومة مفقودة."}, {"id": "SP4", "group": "SP", "title": "خطة مذاكرة ذاتية", "goal": "خطة يملكها الطالب ليدير مذاكرته.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة مذاكرة لطالب [الصف والمادة] يستعد لـ[الامتحان]، ووقته المتاح [الوقت المتاح] يومياً.\nR — الدور: أنت مدرب مهارات دراسية.\nA — الجمهور وساحة العمل: طالب يتعلّم تنظيم وقته، وقد يفشل إن كانت الخطة مثالية أكثر من اللازم.\nI — التعليمات: وزّع المادة على الأيام بمراجعة متباعدة، وخصّص وقتاً للأسئلة لا للقراءة فقط، وأضف تقنيات مبسطة، وقائمة تحقق يومية، ويوم راحة.\nN — المخرجات: جدول مذاكرة + تقنيات + قائمة تحقق.", "indicator": "الخطة تُنجز في الوقت المتاح فعلاً، وفيها يوم راحة ومراجعة متباعدة."}, {"id": "SP5", "group": "SP", "title": "بدائل عرض وفق أنماط التعلم", "goal": "تقديم نفس الفكرة بصرياً وسمعياً وحركياً.", "isNew": true, "prompt": "T — المهمة: اقترح ثلاث طرق مختلفة لتقديم درس [الموضوع] لطلاب [الصف]: بصرية، سمعية، وحركية.\nR — الدور: أنت خبير التعليم الشامل (UDL).\nA — الجمهور وساحة العمل: صف متنوع القدرات والميول، بموارد: [الموارد].\nI — التعليمات: خصص لكل طريقة نشاطاً قصيراً (5 دقائق) يحقق نفس الهدف التعليمي.\nN — المخرجات: جدول الطرق الثلاث + المواد اللازمة + سؤال تحقق مشترك.", "indicator": "الأنشطة الثلاثة تخدم هدفاً واحداً بالوقت نفسه."}, {"id": "SP6", "group": "SP", "title": "تعديل تقييم لطالب ذي احتياج خاص", "goal": "تكييف إجراءات الاختبار دون خفض جودة المعيار.", "isNew": true, "prompt": "T — المهمة: اقترح تكييفات عادلة لاختبار [الموضوع] لطالب في [الصف] لديه [الحاجة].\nR — الدور: أنت أخصائي تربية خاصة وقياس.\nA — الجمهور وساحة العمل: اختبار صفي مدته [المدة] دقيقة.\nI — التعليمات: ميّز بين التسهيل (الزمن، التنسيق، القراءة) والتعديل، وتأكد من بقاء الهدف الأساسي للقياس.\nN — المخرجات: قائمة التسهيلات + تعليمات المراقب + تنبيه للحفاظ على العدالة.", "indicator": "تسهيلات محددة وقابلة للتطبيق داخل الصف العادي."}, {"id": "SP7", "group": "SP", "title": "أوراق عمل متمايزة (3 مستويات)", "goal": "توزيع مهام متدرجة بلا إحراج للطلاب.", "isNew": true, "prompt": "T — المهمة: صمّم ورقة عمل بثلاثة مستويات لدرس [الموضوع] لطلاب [الصف] (تأسيس، إتقان، تحدٍّ).\nR — الدور: أنت مصمم مواد تعليمية متمايزة.\nA — الجمهور وساحة العمل: تُوزّع داخل الحصة في وقت واحد.\nI — التعليمات: استخدم رموزاً محايدة للمستويات (نجمة/قمر/شمس) بلا تسميات محبطة، واضبط عدد الأسئلة ليتساوى زمن الإنجاز.\nN — المخرجات: الأوراق الثلاث + مفاتيح الإجابة.", "indicator": "تسميات محايدة وتكافؤ في زمن الحل."}, {"id": "MG1", "group": "MG", "title": "ميثاق صفي ورسالة ترحيب", "goal": "توقعات مشتركة مكتوبة بلغة إيجابية.", "isNew": false, "prompt": "T — المهمة: اكتب ميثاقاً صفياً ورسالة ترحيب لطلاب [الصف] وعددهم [عدد الطلاب]، بما يتوافق مع قيم [قيم المدرسة].\nR — الدور: أنت معلم يبني مناخاً صفياً إيجابياً.\nA — الجمهور وساحة العمل: طلاب [الصف] في أول أسبوع دراسي.\nI — التعليمات: اجعل الميثاق خمسة بنود بصيغة إيجابية (أفعل، لا لا تفعل)، ومرتبة بالأهمية، واكتب رسالة ترحيب قصيرة تشرح كيف ستُطبَّق، واذكر ما يفعله المعلم إذا انكسر البند.\nN — المخرجات: ميثاق من 5 بنود + رسالة ترحيب + إجراء المتابعة.", "indicator": "كل بند بصيغة إيجابية وقابل للملاحظة، ولكل مخالفة إجراء مكتوب."}, {"id": "MG2", "group": "MG", "title": "معالجة سلوك مشتّت", "goal": "حوار تربوي بديل عن العقاب الفوري.", "isNew": false, "prompt": "T — المهمة: اقترح سيناريو تعاملاً مع سلوك: [وصف السلوك] لطالب في [العمر]، بما يتوافق مع [سياسة المدرسة].\nR — الدور: أنت مرشد تربوي خبير في إدارة السلوك.\nA — الجمهور وساحة العمل: طالب واحد داخل الصف أمام زملائه، والمعلم تحت ضغط وقت.\nI — التعليمات: ابدأ بأقل تدخل ممكن ثم تصاعد تدريجي، واكتب الحوار بصيغة جمل جاهزة يقولها المعلم، وبلا سخرية أو تهديد، وأضف ما يقال على انفراد، ومتى يُحوَّل إلى الإدارة.\nN — المخرجات: سلسلة تدخلات من 4 مستويات + جمل الحوار + معايير التحويل.", "indicator": "أربعة مستويات تصاعدية، وجمل جاهزة، وحدّ واضح للتحويل."}, {"id": "MG3", "group": "MG", "title": "تهيئة وكسر جمود", "goal": "بداية حصة تشد الانتباه في خمس دقائق.", "isNew": false, "prompt": "T — المهمة: صمّم نشاط تهيئة عن [الموضوع] لطلاب [الصف] في [المدة] دقائق.\nR — الدور: أنت معلم يجيد افتتاح الحصص.\nA — الجمهور وساحة العمل: طلاب [الصف] في بداية الحصة، وبعضهم غير مهيّأ ذهنياً.\nI — التعليمات: اجعل التهيئة سؤالاً أو موقفاً مفاجئاً، ومرتبطاً بالدرس لا زينة، ولا يحتاج مواد، وينتهي برابط واضح إلى هدف الحصة.\nN — المخرجات: نشاط التهيئة خطوة بخطوة + سؤال الافتتاح + جملة الربط.", "indicator": "لا يتجاوز الزمن المحدد، وينتهي بربط صريح بهدف الحصة."}, {"id": "MG4", "group": "MG", "title": "أدوار المجموعات", "goal": "توزيع واضح يمنع التهميش والتكاسل.", "isNew": false, "prompt": "T — المهمة: وزّع الأدوار على [عدد المجموعات] مجموعات في نشاط [نوع النشاط] مدته [المدة].\nR — الدور: أنت خبير تعلم تعاوني.\nA — الجمهور وساحة العمل: مجموعات بأحجام مختلفة ومستويات متباينة.\nI — التعليمات: اجعل لكل مجموعة أربعة أدوار على الأقل: قائد، ومسجّل، ومدير وقت، وناطق. اكتب مسؤولية كل دور في سطر، وأضف جدول تناوب أسبوعياً، وطريقة يتحقق بها المعلم من عمل كل دور.\nN — المخرجات: بطاقات أدوار + جدول تناوب + قائمة تحقق للمعلم.", "indicator": "لكل مجموعة أربعة أدوار مكتوبة، وتناوب يمنع تكرار الدور."}, {"id": "MG5", "group": "MG", "title": "إدارة الصفوف المزدحمة", "goal": "استراتيجيات عملية للحفاظ على المشاركة في الأعداد الكبيرة.", "isNew": true, "prompt": "T — المهمة: اقترح 4 استراتيجيات عملية لتنفيذ درس [الموضوع] في صف يضم [عدد الطلاب] طالباً.\nR — الدور: أنت مستشار إدارة صفية في المدارس ذات الكثافة العالية.\nA — الجمهور وساحة العمل: مساحة محدودة وموارد: [الموارد].\nI — التعليمات: ركّز على سرعة التحقق من الفهم، وتوزيع الأدوار دون حركة مفرطة، وضبط الصوت.\nN — المخرجات: خطوات كل استراتيجية + مؤشر نجاحها.", "indicator": "قابلة للتنفيذ في صف يزيد على 35 طالباً."}, {"id": "MG6", "group": "MG", "title": "روتینات الانتقال السريع", "goal": "تقليل الوقت الضائع بين أنشطة الحصة.", "isNew": true, "prompt": "T — المهمة: صمّم ثلاثة روتينات انتقال لصف [الصف]: (بدء الحصة، الانتقال للعمل الجماعي، إغلاق الحصة).\nR — الدور: أنت مدرب كفاءة صفية.\nA — الجمهور وساحة العمل: صف يحتاج ضبطاً للوقت دون صراخ.\nI — التعليمات: لكل روتين: الإشارة (صوتية أو بصرية)، الزمن الأقصى (30–60 ثانية)، وما يفعله الطلاب تحديداً.\nN — المخرجات: بطاقة الروتينات الثلاثة للتدريب عليها أول أسبوع.", "indicator": "كل انتقال محدد بإشارة واضحة وزمن بالثواني."}, {"id": "MG7", "group": "MG", "title": "بناء الدافعية لطلاب غير مهتمين", "goal": "خطوات عملية لإشراك الطلاب المترددين أو العازفين.", "isNew": true, "prompt": "T — المهمة: اقترح خطة أسبوعية لتحفيز طالب أو مجموعة غير متفاعلة في مادة [المادة] لطلاب [الصف].\nR — الدور: أنت مرشد تربوي خبير في الدافعية الداخلية.\nA — الجمهور وساحة العمل: طلاب يظهرون مللاً أو إحباطاً سابقاً.\nI — التعليمات: اعتمد خطوات صغيرة للنجاح السريع، وامنح خيارات للطالب، وتجنّب التهديد أو المقارنة بالآخرين.\nN — المخرجات: 4 خطوات تطبيقية + جمل افتتاحية للحوار الفردي.", "indicator": "تركز على الخيارات والنجاح التدريجي لا العقاب."}, {"id": "RS1", "group": "RS", "title": "بحث صفي مصغّر", "goal": "بحث صغير بسؤال واحد وخطوات وخطة زمنية.", "isNew": false, "prompt": "T — المهمة: صمّم بحثاً صفياً مصغّراً عن [الموضوع] لطلاب [الصف] في مادة [المادة]، مدته [المدة].\nR — الدور: أنت مشرف بحث طلابي.\nA — الجمهور وساحة العمل: [عدد الطلاب] طالباً في مجموعات من [عدد أفراد المجموعة]، والموارد: [الموارد].\nI — التعليمات: حدّد سؤال بحث واحداً قابلاً للبحث، وخطوات البحث الخمس (السؤال، جمع المعلومات، التحقق، التحليل، الاستنتاج)، والمصادر المسموحة، وطريقة جمع بيانات مبسطة، وجدولاً زمنياً أسبوعياً، وقواعد الأمانة العلمية.\nN — المخرجات: ورقة البحث المصغّر + الجدول الزمني + قائمة المصادر المسموحة.", "indicator": "سؤال بحث واحد، وخطوات موزعة على أسابيع، ومصادر محددة مسبقاً."}, {"id": "RS2", "group": "RS", "title": "مشروع مدرسي متكامل", "goal": "خطة مشروع بمراحل ومواعيد ومخرجات ومسؤول لكل مرحلة.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة مشروع مدرسي عن [الموضوع] لطلاب [الصف] ينفَّذ خلال [المدة]، وينتهي بعرض [شكل العرض].\nR — الدور: أنت منسق مشاريع تعليمية.\nA — الجمهور وساحة العمل: مجموعات من [عدد أفراد المجموعة] طلاب داخل المدرسة، والموارد: [الموارد].\nI — التعليمات: حدّد نواتج المشروع، ومراحل التنفيذ بمواعيد، وأدوار الأعضاء، والمخرجات الوسيطة، ومعايير الجودة، وخطة العرض الختامي وأدوار التقديم.\nN — المخرجات: وثيقة المشروع + جدول المراحل + بطاقات الأدوار + سلم التقييم.", "indicator": "لكل مرحلة موعد ومخرج ومسؤول، والعرض الختامي له خطة."}, {"id": "RS3", "group": "RS", "title": "توثيق المصادر والأمانة العلمية", "goal": "دليل مبسّط يمنع الانتحال ويعلّم التوثيق.", "isNew": false, "prompt": "T — المهمة: اكتب دليل توثيق المصادر والأمانة العلمية لمشروع [الموضوع] لطلاب [الصف]، بنموذج من [عدد المصادر] مصادر.\nR — الدور: أنت أمين مكتبة مدرسي خبير في الاستشهاد.\nA — الجمهور وساحة العمل: طلاب [الصف] مبتدئون في البحث، وقد لا يعرفون معنى الانتحال.\nI — التعليمات: اشرح ببساطة: كيف أدوّن المصدر، وكيف أقتبس حرفياً، وكيف أعيد الصياغة، وما الانتحال بأمثلة من واجبات الطلاب، ثم نموذج توثيق مكتملاً، وقائمة تحقق قبل التسليم.\nN — المخرجات: صفحة إرشادية + نموذج توثيق مكتمل + قائمة تحقق.", "indicator": "نموذج توثيق مكتمل، وقائمة تحقق من خمسة بنود، ومثال انتحال واضح."}, {"id": "RS4", "group": "RS", "title": "عرض نتائج البحث", "goal": "هيكل عرض بشرائح ونص إلقاء وأسئلة متوقعة.", "isNew": false, "prompt": "T — المهمة: صمّم هيكل عرض نتائج البحث عن [الموضوع] لطلاب [الصف] في [المدة] دقائق، بـ[عدد الشرائح] شرائح.\nR — الدور: أنت مدرّب على مهارات العرض والإلقاء.\nA — الجمهور وساحة العمل: جمهور من الطلاب والمعلمين ولجنة تحكيم، والأدوات: [الموارد].\nI — التعليمات: لكل شريحة عنوان وفكرة واحدة وسطر دليل، وقسّم زمن الإلقاء على الشرائح، وأضف نصاً مقترحاً يقوله الطالب، ونصائح إلقاء، وأسئلة متوقعة من اللجنة مع إجاباتها.\nN — المخرجات: مخطط الشرائح + نص الإلقاء + الأسئلة المتوقعة.", "indicator": "شريحة لكل فكرة، وزمن إلقاء محسوب، وعرض لا يتجاوز المدة."}, {"id": "RS5", "group": "RS", "title": "معايير تحكيم المشاريع", "goal": "روبريك تحكيم عادل يقيس الفكرة والتنفيذ والعرض.", "isNew": false, "prompt": "T — المهمة: ابنِ روبريك تحكيم لمشروع [الموضوع] لطلاب [الصف] بمعايير [المعايير]، وبـ[عدد المستويات] مستويات.\nR — الدور: أنت محكّم معارض علمية مدرسية.\nA — الجمهور وساحة العمل: لجنة تحكيم من عدة معلمين، ومشاريع ينفّذها فرق طلابية.\nI — التعليمات: اجعل الأوصاف سلوكية قابلة للملاحظة، وأضف وزناً بمجموع 100%، وبنداً للتقديم الشفهي، وبنداً للأصالة والعمل الجماعي، وتنبيهاً لتفادي تحيّز الاسم أو الشكل.\nN — المخرجات: جدول روبريك + نموذج درجة للجنة + تعليمات التحكيم.", "indicator": "أوصاف سلوكية، وأوزان 100%، وبند تقديم شفهي وبند أصالة."}, {"id": "RS6", "group": "RS", "title": "صياغة أسئلة استبيان مدرسي", "goal": "بناء استبانة قصيرة غير متحيزة لجمع بيانات الطلاب.", "isNew": true, "prompt": "T — المهمة: أعدّ استبانة قصيرة من 8 أسئلة لمشروع بحث طلابي حول [الموضوع] لطلاب [الصف].\nR — الدور: أنت خبير مناهج بحث وقياس.\nA — الجمهور وساحة العمل: تُجمع البيانات من زملاء المدرسة خلال أسبوع.\nI — التعليمات: تجنّب الأسئلة الموحية أو المزدوجة، واستخدم مقياساً بسيطاً واضحاً، وأضف سؤالاً مفتوحاً واحداً، وتعليمات للحفاظ على سرية المشاركين.\nN — المخرجات: نموذج الاستبانة + إرشادات جمع البيانات.", "indicator": "خالٍ من الأسئلة الموحية، ومجهول الهوية تماماً."}, {"id": "RS7", "group": "RS", "title": "تخطيط معرض علمي أو ثقافي", "goal": "تحويل نتائج المشاريع إلى معرض مدرسي منظم.", "isNew": true, "prompt": "T — المهمة: خطّط لمعرض مدرسي يعرض مشاريع [الموضوع] لطلاب [الصف] خلال [المدة].\nR — الدور: أنت منسّق معارض وفعاليات تعليمية.\nA — الجمهور وساحة العمل: الزوار هم الطلاب والإدارة وأولياء الأمور في [مكان العرض].\nI — التعليمات: حدّد توزيع الأركان، وبطاقة تعريف كل مشروع، وأدوار الطلاب المستضيفين، ومخطط استقبال الزوار.\nN — المخرجات: خطة المعرض + قائمة التجهيزات + بطاقة المشروع.", "indicator": "مسار حركة واضح ودور محدد لكل فريق."}, {"id": "VB1", "group": "VB", "title": "خطة لوحة مدرسية بالصور", "goal": "لوحة أقسام ونصوص وأوصاف صور ومسار بصري.", "isNew": false, "prompt": "T — المهمة: خطّط لوحة مدرسية عن [الموضوع] لمادة [المادة] تُعرض في [مكان العرض] لطلاب [الصف].\nR — الدور: أنت مصمم وسائل تعليمية بصرية.\nA — الجمهور وساحة العمل: يمر أمام اللوحة طلاب [الصف] على مدى أسبوع، ومساحة اللوحة [مساحة اللوحة]، والموارد: [الموارد].\nI — التعليمات: قسّم اللوحة إلى أربعة إلى ستة أقسام بعناوين قصيرة، ولكل قسم: نص لا يزيد على [عدد الكلمات] كلمة، وصورة موصوفة بدقة، وتسمية عربية. رتّب الأقسام بمسار بصري واضح من اليمين إلى اليسار ومن الأعلى إلى الأسفل، وأضف عنواناً رئيسياً وسؤالاً يشد الانتباه.\nN — المخرجات: مخطط اللوحة + نصوص الأقسام + وصف كل صورة + قائمة مواد التنفيذ.", "indicator": "4–6 أقسام، لكل قسم نص قصير وصورة وتسمية، ومسار لا يضيع الزائر."}, {"id": "VB2", "group": "VB", "title": "أوصاف صور تعليمية", "goal": "أوصاف دقيقة تُنشئ صوراً صحيحة علمياً وواضحة من بعيد.", "isNew": false, "prompt": "T — المهمة: اكتب [عدد الصور] وصفاً تفصيلياً لصور تعليمية تُنشأ بأداة ذكاء اصطناعي، تشرح [الموضوع] لطلاب [الصف].\nR — الدور: أنت مصمم صور تعليمية ومصمم أوامر محترف.\nA — الجمهور وساحة العمل: تُطبع الصور بحجم [مقاس الصورة] وتُعلَّق على لوحة تُقرأ من مسافة مترين.\nI — التعليمات: لكل صورة اذكر: المشهد والخلفية، والعناصر المطلوبة وعددها، والزاوية، والتفاصيل العلمية الدقيقة، وما يجب استبعاده، والتسميات العربية المطلوبة، ونمط الرسم المناسب.\nN — المخرجات: قائمة أوصاف مرقّمة، كل وصف جملة أمر واحدة جاهزة للنسخ.", "indicator": "وصف ينتج صورة صحيحة علمياً، بلا نصوص عشوائية، تُقرأ من مترين."}, {"id": "VB3", "group": "VB", "title": "مخطط دورة أو سلسلة", "goal": "مخطط مراحل بأسهم وتسميات وشرح لكل مرحلة.", "isNew": false, "prompt": "T — المهمة: صمّم مخطط دورة [الظاهرة] لطلاب [الصف] في مادة [المادة].\nR — الدور: أنت مصمم معلومات بيانية تعليمية.\nA — الجمهور وساحة العمل: يُطبع المخطط بحجم [مقاس المخطط] ويُعرض في [الموارد].\nI — التعليمات: حدّد مراحل الدورة بالترتيب، وسمِّ كل مرحلة بتسمية عربية قصيرة، وحدّد الأسهم واتجاهها، واكتب لكل مرحلة سطراً يصف ما يحدث علمياً، وأضف وصف صورة مبسطة لكل مرحلة.\nN — المخرجات: جدول المراحل: التسمية، الشرح، اتجاه السهم، وصف الصورة — ثم الترتيب البصري.", "indicator": "كل مرحلة لها اسم وشرح وسهم صحيح علمياً بلا حلقة ناقصة."}, {"id": "VB4", "group": "VB", "title": "بطاقات مصوّرة ومفردات", "goal": "بطاقات مصطلح وتعريف ومثال وصورة وسؤال.", "isNew": false, "prompt": "T — المهمة: أعدّ [عدد البطاقات] بطاقة مصوّرة لمفردات ومفاهيم [الموضوع] لطلاب [الصف]، بمقاس [مقاس البطاقة]، لاستخدامها في [الاستخدام].\nR — الدور: أنت مصمم بطاقات تعليمية.\nA — الجمهور وساحة العمل: البطاقات ستُطبع وتُقص، وتُقرأ من قريب أو تُعلَّق في الصف.\nI — التعليمات: لكل بطاقة: المصطلح أعلى البطاقة بخط كبير، وتعريف في سطر، ومثال من حياة الطالب، ووصف صورة بسيطة، وسؤال تحقق. اجعل التصميم موحداً وقابلاً للقراءة بالأبيض والأسود.\nN — المخرجات: جدول البطاقات + أوصاف الصور + تعليمات الطباعة والقص.", "indicator": "لكل بطاقة تعريف ومثال وصورة وسؤال، وتعمل بالأبيض والأسود."}, {"id": "VB5", "group": "VB", "title": "سيناريو إنفوجرافيك تعليمي", "goal": "تنظيم درس كامل في صورة معلوماتية واحدة مركّزة.", "isNew": true, "prompt": "T — المهمة: حوّل محتوى [الموضوع] لطلاب [الصف] إلى هيكل إنفوجرافيك تعليمي من 5 أقسام.\nR — الدور: أنت مصمم إنفوجرافيك تعليمي.\nA — الجمهور وساحة العمل: يُنشر رقمياً أو يُطبع بقياس A3 داخل الصف.\nI — التعليمات: لكل قسم: عنوان من 3 كلمات، ورقم أو حقيقة بارزة، وأيقونة مقترحة، وسطر تلخيص.\nN — المخرجات: مخطط الإنفوجرافيك + لوحة ألوان مقترحة + مسار القراءة.", "indicator": "كثافة نصية منخفضة وقراءة سريعة في 30 ثانية."}, {"id": "VB6", "group": "VB", "title": "هيكلة شرائح عرض تقديمي", "goal": "تصميم شرائح بلا تكديس نصي وتراعي الانتباه البصري.", "isNew": true, "prompt": "T — المهمة: هيكل عرضاً تقديمياً من [عدد الشرائح] شرائح لدرس [الموضوع] لطلاب [الصف].\nR — الدور: أنت خبير تصميم عروض تعليمية.\nA — الجمهور وساحة العمل: يُعرض على جهاز عرض في قاعة صفية.\nI — التعليمات: قاعدة فكرة واحدة لكل شريحة، لا أكثر من 25 كلمة في الشريحة، واقترح عنصراً بصرياً وملاحظات للمعلم أسفل كل شريحة.\nN — المخرجات: جدول الشرائح (العنوان، النص، البصريات، ملاحظات الإلقاء).", "indicator": "لا شريحة مكدّسة بالنص، ولكل شريحة عنصر بصري مقترح."}, {"id": "VB7", "group": "VB", "title": "مخطط مقارنة بصري (Venn)", "goal": "توضيح أوجه الشبه والاختلاف بين مفهومين بصرياً.", "isNew": true, "prompt": "T — المهمة: صمّم محتوى مخطط مقارنة (أوجه الشبه والاختلاف) بين [المفهوم الأول] و[المفهوم الثاني] لطلاب [الصف].\nR — الدور: أنت مصمم منظمات بيانية تعليمية.\nA — الجمهور وساحة العمل: يُرسم على السبورة أو يُوزّع كورقة نشاط.\nI — التعليمات: 3 فروق جوهرية في كل جانب، و3 أوجه تشابه في الوسط، ومثال تطبيقي واحد.\nN — المخرجات: بيانات المخطط + نسخة فارغة لنشاط الطلاب.", "indicator": "معايير مقارنة متقابلة وليست عبارات عشوائية."}, {"id": "CM1", "group": "CM", "title": "رسالة إيجابية لولي أمر", "goal": "إشراك الأسرة في نجاح صغير قبل الأزمة.", "isNew": false, "prompt": "T — المهمة: اكتب رسالة قصيرة لولي أمر طالب في [الصف] عن إنجاز: [وصف الإنجاز].\nR — الدور: أنت معلم يبني شراكة مع الأسرة.\nA — الجمهور وساحة العمل: الرسالة تُرسل عبر [قناة الإرسال]، وولي الأمر مشغول ويقرأ سريعاً.\nI — التعليمات: اجعلها أربعة أسطر: التحية، والإنجاز بلغة محددة لا عامة، وأثره على الطالب، ودعوة لمتابعة بسيطة. بلا مبالغة ولا مقارنة بغيره.\nN — المخرجات: رسالة جاهزة للإرسال + نسخة أقصر للرسائل النصية.", "indicator": "أربعة أسطر، وإنجاز محدد لا عام، وبلا مقارنة بأحد."}, {"id": "CM2", "group": "CM", "title": "رسالة متابعة تعثّر", "goal": "إبلاغ الأسرة بخطة لا بشكوى.", "isNew": false, "prompt": "T — المهمة: اكتب رسالة لولي أمر طالب في [الصف] عن تعثّر: [وصف التعثر]، بعد أن نفّذت: [الإجراءات السابقة].\nR — الدور: أنت معلم يخاطب الأسرة بنبرة تعاونية.\nA — الجمهور وساحة العمل: ولي الأمر قد يكون قلقاً أو مدافعاً، والرسالة ستُقرأ قبل الاجتماع.\nI — التعليمات: ابدأ بما نلمسه من قدرات الطالب، ثم صف التعثر بوقائع وأرقام، ثم ما فعلته المدرسة، ثم [المطلوب من الأسرة] في نقاط قابلة للتنفيذ، واختم بدعوة لموعد.\nN — المخرجات: رسالة من 6 إلى 8 أسطر + ثلاث نقاط مطلوبة + موعد مقترح.", "indicator": "لا لوم ولا تشخيص، ثلاث خطوات مطلوبة، وموعد محدد."}, {"id": "CM3", "group": "CM", "title": "تقرير تقدم فردي", "goal": "صفحة واحدة تلخّص التقدم والخطوة التالية.", "isNew": false, "prompt": "T — المهمة: أعدّ تقرير تقدم فردي لطالب في [الصف] عن [فترة التقييم]، ونتائجه: [النتائج]، وسلوكه: [السلوك]، وحضوره: [الحضور].\nR — الدور: أنت معلم يكتب تقارير واضحة وعادلة.\nA — الجمهور وساحة العمل: التقرير سيُقرأ من الأسرة وإدارة المدرسة معاً.\nI — التعليمات: اعرض الأرقام أولاً، ثم التقدم مقارنة بالفترة السابقة، ثم نقطة قوة واحدة ونقطتين للتحسين، ثم توصية واحدة واضحة، بلغة محترمة وبلا صفات شخصية.\nN — المخرجات: تقرير صفحة واحدة + توصية + خانة توقيع.", "indicator": "صفحة واحدة، وأرقام لا أوصاف، وتوصية واحدة قابلة للتنفيذ."}, {"id": "CM4", "group": "CM", "title": "إعلان فعالية أو دعوة", "goal": "دعوة واضحة بمعلومة كاملة وبلا لبس.", "isNew": false, "prompt": "T — المهمة: اكتب إعلاناً عن [الفعالية] بتاريخ [التاريخ والمكان] لـ[الجمهور] بهدف [الهدف].\nR — الدور: أنت منسق فعاليات مدرسية.\nA — الجمهور وساحة العمل: الإعلان يُنشر مطبوعاً ورقمياً، وقارئه يقرأ في ثوانٍ.\nI — التعليمات: اجعل العنوان جاذباً، واذكر الزمان والمكان والجمهور وما سيستفيده، ووسيلة التسجيل، وآخر موعد، وسطراً واحداً للتذكير. بلا حشو.\nN — المخرجات: إعلان مختصر + نسخة رسالة تذكير + نص منشور قصير.", "indicator": "كل معلومات الحضور موجودة، والقراءة لا تتجاوز 20 ثانية."}, {"id": "CM5", "group": "CM", "title": "تقرير أو خطاب للإدارة", "goal": "صفحة واحدة بأرقام وطلب واضح.", "isNew": false, "prompt": "T — المهمة: اكتب [تقرير أو خطاب] إلى [الجهة] عن [الموضوع] خلال [المدة].\nR — الدور: أنت معلم يعرف أعراف المخاطبة الرسمية.\nA — الجمهور وساحة العمل: القارئ مسؤول إداري يريد الأرقام والقرار المطلوب لا التفاصيل.\nI — التعليمات: ابدأ بملخص من ثلاثة أسطر، ثم الوقائع بالأرقام، ثم ما أُنجز، ثم التحديات، ثم [المطلوب] في نقاط مرقمة، ثم خاتمة قصيرة. نبرة مهنية موجزة بلا مبالغة.\nN — المخرجات: خطاب صفحة واحدة + نقاط تنفيذية + مرفقات مقترحة.", "indicator": "صفحة واحدة، أرقام لا أوصاف، وطلب واحد واضح مرقّم."}, {"id": "CM6", "group": "CM", "title": "جدول أعمال اجتماع أولياء أمور", "goal": "ضبط وقت اللقاء ومحاوره لمناقشة مثمرة.", "isNew": true, "prompt": "T — المهمة: أعدّ جدول أعمال اجتماع أولياء أمور طلاب [الصف] مدته [المدة] دقيقة، بهدف [الهدف].\nR — الدور: أنت منسّق شراكة مجتمعية ومدرسية.\nA — الجمهور وساحة العمل: لقاء جماعي أو عبر الإنترنت.\nI — التعليمات: وزّع الدقائق بين الترحيب، وعرض البيانات العامة، ومحاور النقاش، والتوصيات، وتحديد الخطوة التالية.\nN — المخرجات: جدول أعمال بالدقائق + ورقة توثيق التوصيات.", "indicator": "كل محور محدد بوقت ومخرج متوقع."}, {"id": "CM7", "group": "CM", "title": "نشرة أخبار صفية شهرية", "goal": "إطلاع الأسرة على أبرز ما تعلّمه الطلاب بإيجاز.", "isNew": true, "prompt": "T — المهمة: اكتب نشرة شهرية موجزة لأولياء أمور طلاب [الصف] في مادة [المادة] لشهر [الفترة].\nR — الدور: أنت معلم يوثّق رحلة التعلم بأسلوب جذاب.\nA — الجمهور وساحة العمل: تُرسل رقمياً (PDF أو رسالة مصورة).\nI — التعليمات: تتضمن 4 أقسام: (ما أنجزناه، ماذا سنتعلم قريباً، نصيحة منزلية سريعة، مواعيد مهمة). بلا أسماء طلاب فردية حفاظاً على الخصوصية.\nN — المخرجات: نص النشرة الجاهز للتنسيق.", "indicator": "تُقرأ في دقيقة واحدة وتخلو من الحشو."}, {"id": "CT1", "group": "CT", "title": "تلخيص وحدة", "goal": "خلاصة مركزة للطلاب قبل التقويم.", "isNew": false, "prompt": "T — المهمة: لخّص محتوى [المحتوى] لطلاب [الصف] في حدود [عدد الأسطر].\nR — الدور: أنت معلم يجيد اختصار المحتوى بلا فقدان.\nA — الجمهور وساحة العمل: الخلاصة تُطبع في صفحة واحدة وتُستخدم للمراجعة.\nI — التعليمات: اعرض المفاهيم الكبرى أولاً، ثم النقاط الأساسية في صورة قابلة للحفظ، ثم جدولاً للمصطلحات، ثم خمسة أسئلة مراجعة. بلا أمثلة طويلة.\nN — المخرجات: خلاصة صفحة واحدة + جدول مصطلحات + أسئلة مراجعة.", "indicator": "صفحة واحدة، ولا مفهوم أساسي مفقود، وفيها أسئلة مراجعة."}, {"id": "CT2", "group": "CT", "title": "خريطة مفاهيم", "goal": "تحويل محتوى مترابط إلى مخطط بصري.", "isNew": false, "prompt": "T — المهمة: حوّل المفاهيم التالية: [المفاهيم] إلى خريطة مفاهيم لطلاب [الصف].\nR — الدور: أنت مصمم خرائط معرفية.\nA — الجمهور وساحة العمل: الخريطة تُرسم على السبورة أو تُطبع، والعلاقات: [العلاقات].\nI — التعليمات: حدّد المفهوم المركزي، ثم المستويات من العام إلى الخاص، وسمِّ كل سهم بفعل يوضح العلاقة، واجعل التسميات قصيرة، وأضف مفتاح قراءة.\nN — المخرجات: مخطط نصي هرمي جاهز للرسم + مفتاح قراءة + نسخة فارغة للطالب.", "indicator": "كل سهم مسمّى بعلاقة، والتسميات قصيرة، وفيها نسخة فارغة."}, {"id": "CT3", "group": "CT", "title": "أمثلة وتمارين محلولة", "goal": "أمثلة متدرجة تعلّم المهارة قبل التمرين.", "isNew": false, "prompt": "T — المهمة: أعدّ [عدد الأمثلة] أمثلة محلولة تدريجياً على [المهارة] لطلاب [الصف]، و[عدد التمارين] تمارين.\nR — الدور: أنت معلم يعلّم بالمثال المحلول.\nA — الجمهور وساحة العمل: الطلاب يحتاجون إلى رؤية خطوات الحل قبل التجربة.\nI — التعليمات: ابدأ بمثال كامل الخطوات مع تعليل كل خطوة، ثم مثالاً بخطوات ناقصة يكمّلها الطالب، ثم تمارين متدرجة، وضع الحلول في نهاية الورقة.\nN — المخرجات: أمثلة متدرجة + تمارين + حلول منفصلة.", "indicator": "كل مثال بتعليل خطواته، والتمارين متدرجة، والحلول منفصلة."}, {"id": "CT4", "group": "CT", "title": "تكييف مادة لمستوى آخر", "goal": "نسخة لمستوى أعلى أو أدنى بلا فقدان الهدف.", "isNew": false, "prompt": "T — المهمة: كيّف المادة التالية: [المادة الأصلية] لتناسب [المستوى الهدف] في [الصف].\nR — الدور: أنت مصمم مناهج متعدد المستويات.\nA — الجمهور وساحة العمل: النسخة تُستخدم مع طلاب مختلفي المستوى في الصف نفسه.\nI — التعليمات: حافظ على الهدف التعليمي نفسه، وغيّر مستوى اللغة والأمثلة والزمن، واذكر لكل تغيير سببه، وأضف نسخة ثانية أخف أو أصعب.\nN — المخرجات: النسخة المكيّفة + مبررات التغيير + نسخة بديلة.", "indicator": "الهدف لم يتغيّر، ولكل تغيير مبرر مكتوب."}, {"id": "CT5", "group": "CT", "title": "نشاط منزلي أصيل", "goal": "واجب يحتاج تفكيراً لا نسخاً، وينفَّذ بلا إنترنت.", "isNew": false, "prompt": "T — المهمة: حوّل درس [الموضوع] إلى نشاط منزلي لطلاب [الصف] في مادة [المادة] مدته [المدة] دقيقة.\nR — الدور: أنت مصمم واجبات تعليمية أصيلة.\nA — الجمهور وساحة العمل: طلاب [الصف] في بيوتهم، والموارد: [الموارد]، وبمساعدة أسرية محدودة.\nI — التعليمات: اجعل النشاط قابلاً للتنفيذ دون إنترنت، ومرتبطاً بحياة الطالب، ويحتاج تفكيراً أو ملاحظة أو تجربة صغيرة، بتعليمات في أربع خطوات، وسلم تصحيح من ثلاثة مستويات، وتحذيراً من الحلول الجاهزة.\nN — المخرجات: ورقة النشاط + تعليمات للطالب والأسرة + سلم تصحيح.", "indicator": "ينفَّذ في الزمن المحدد، وله سلم تصحيح، ولا يحتاج طباعة ملونة."}, {"id": "CT6", "group": "CT", "title": "قاموس مصطلحات مصغّر", "goal": "توحيد فهم المصطلحات الأساسية للوحدة.", "isNew": true, "prompt": "T — المهمة: أعدّ مسرداً مصغراً من 10 مصطلحات أساسية في وحدة [الوحدة] لطلاب [الصف].\nR — الدور: أنت محرر مناهج مدرسية.\nA — الجمهور وساحة العمل: يُرفق في أول الوحدة كمادة مرجعية سريعة.\nI — التعليمات: لكل مصطلح: الاسم بالعربية، والمقابل بالإنجليزية (إن لزم)، وتعريف في سطر، ومثال واحد، وتنبيه لأي خلط مع مصطلح مشابه.\nN — المخرجات: جدول المسرد الجاهز للطباعة.", "indicator": "تعريفات واضحة خالية من التعريف الدائري."}, {"id": "CT7", "group": "CT", "title": "ملخص صوتي أو بودكاست قصير", "goal": "سكريبت مراجعة سريعة (دقيقتين) للاستماع قبل الحصة.", "isNew": true, "prompt": "T — المهمة: اكتب نص تسجيل صوتي قصير (دقيقتان) يراجع درس [الموضوع] لطلاب [الصف].\nR — الدور: أنت معدّ محتوى صوتي تعليمي.\nA — الجمهور وساحة العمل: يستمع إليه الطلاب في طريقهم للمدرسة أو أثناء المراجعة.\nI — التعليمات: لغة منطوقة طبيعية وجمل قصيرة، يبدأ بسؤال يوقظ الانتباه، ويلخّص 3 أفكار رئيسية، ويختم بتحدٍّ سريع.\nN — المخرجات: نص التسجيل الصوتي الكامل مع وقفات الإلقاء.", "indicator": "يُقرأ بسلاسة في 110–130 ثانية."}, {"id": "PD1", "group": "PD", "title": "خطة تطوير ذاتي", "goal": "خطة واقعية لمهارة واحدة في شهر.", "isNew": false, "prompt": "T — المهمة: أعدّ خطة تطوير مهني لمهارة [المهارة] خلال [الفترة]، بوقت أسبوعي [الوقت الأسبوعي].\nR — الدور: أنت مدرب تطوير مهني للمعلمين.\nA — الجمهور وساحة العمل: معلم مشغول لا يستطيع الالتزام بأكثر من ساعتين أسبوعياً.\nI — التعليمات: اختر مهارة واحدة فقط، وحدّد هدفاً سلوكياً، ومصدرين للتعلّم، وتطبيقاً صفياً أسبوعياً، ومؤشر تقدم، وموعد مراجعة.\nN — المخرجات: خطة شهرية + تطبيق أسبوعي + مؤشر إنجاز.", "indicator": "مهارة واحدة، وتطبيق أسبوعي، ومؤشر يقاس في نهاية الشهر."}, {"id": "PD2", "group": "PD", "title": "تأمل بعد حصة", "goal": "تحليل موضوعي لما جرى لا انطباع عام.", "isNew": false, "prompt": "T — المهمة: ساعدني في تأمل حصة: [وصف الحصة]، وملاحظاتي: [ملاحظاتي]، وهدفها: [الهدف].\nR — الدور: أنت مرشد تربوي يستخدم التأمل المنظم.\nA — الجمهور وساحة العمل: أنا معلم أريد تحسيناً عملياً في الحصة القادمة.\nI — التعليمات: افصل بين الوقائع والتفسيرات، وحدّد ما نجح وما تعثّر بمواقف محددة، ثم اطرح ثلاثة أسئلة تأملية عليّ، ثم اقترح قرارين قابلين للتطبيق غداً.\nN — المخرجات: تحليل منظم + أسئلة تأمل + قراران.", "indicator": "قراران قابلان للتنفيذ في الحصة القادمة، مبنيان على وقائع."}, {"id": "PD3", "group": "PD", "title": "تلخيص دليل أو ورقة تربوية", "goal": "استخلاص ما أطبّقه فعلاً من قراءة.", "isNew": false, "prompt": "T — المهمة: لخّص النص التربوي التالي: [النص] في [عدد النقاط]، وبيّن ما أطبّقه في سياقي: [سياقي].\nR — الدور: أنت قارئ نقدي في التربية.\nA — الجمهور وساحة العمل: أنا معلم أريد تطبيقاً لا تلخيصاً نظرياً.\nI — التعليمات: اعرض الفكرة المركزية، ثم الأدلة التي يستند إليها، ثم ثلاث تطبيقات مباشرة في صفي، ثم حدّاً أو تحذيراً من تطبيقها بلا سياق.\nN — المخرجات: خلاصة مركزة + ثلاث تطبيقات + تحذير.", "indicator": "ثلاثة تطبيقات قابلة للتنفيذ، وتحذير واحد على الأقل."}, {"id": "PD4", "group": "PD", "title": "سؤال بحث صفي", "goal": "تحويل مشكلة صفية إلى سؤال قابل للقياس.", "isNew": false, "prompt": "T — المهمة: حوّل التحدي الصفي التالي: [التحدي] في [الصف] إلى سؤال بحث إجرائي، وأداة قياس متاحة: [الأداة].\nR — الدور: أنت باحث تربوي ممارس.\nA — الجمهور وساحة العمل: أنا معلم أبحث داخل صفي بلا فريق دعم.\nI — التعليمات: صُغ سؤالاً واحداً يقيس علاقة لا وصفاً، وحدّد ما سأقيسه قبل وبعد، وخطة أربعة أسابيع، وما يعتبر نجاحاً.\nN — المخرجات: سؤال البحث + خطة أربعة أسابيع + مؤشر أثر.", "indicator": "سؤال واحد قابل للقياس، وخطة أربعة أسابيع، ومؤشر نجاح مكتوب."}, {"id": "PD5", "group": "PD", "title": "تصميم ورشة عمل مصغّرة", "goal": "مشاركة خبرة ناجحة مع الزملاء في 45 دقيقة.", "isNew": true, "prompt": "T — المهمة: صمّم خطة ورشة عمل مصغرة لزملائي المعلمين حول [الموضوع] مدتها [المدة] دقيقة.\nR — الدور: أنت مدرب معلمين (TOT).\nA — الجمهور وساحة العمل: [عدد] معلماً في جلسة مجتمع تعلم مهني.\nI — التعليمات: قسّم الوقت بين كسر الجليد، والتجربة العملية المباشرة، والمناقشة، وخطة نقل الأثر للصف في الأسبوع التالي.\nN — المخرجات: جدول الورشة + نشاط تطبيقي واحد + ورقة عمل مختصرة.", "indicator": "70% من الوقت للتطبيق والنقاش لا للإلقاء."}, {"id": "PD6", "group": "PD", "title": "استمارة ملاحظة صفية متبادلة", "goal": "أداة ودّية لتبادل الزيارات بين المعلمين.", "isNew": true, "prompt": "T — المهمة: صمّم استمارة ملاحظة صفية ودية تركز على مهارة [المهارة] خلال زيارة زميل.\nR — الدور: أنت مشرف تربوي داعم للتعلم بالأقران.\nA — الجمهور وساحة العمل: زيارة متبادلة غير تقييمية للتطوير فقط.\nI — التعليمات: 5 مؤشرات سلوكية قابلة للملاحظة بالعدّ أو الوصف، ومكان لملاحظات القوة، وسؤال واحد للحوار البعدي.\nN — المخرجات: استمارة صفحة واحدة جاهزة للطباعة.", "indicator": "تركز على الوقائع لا الأحكام الشخصية."}, {"id": "PD7", "group": "PD", "title": "بناء مجتمع تعلم مهني (PLC)", "goal": "تأسيس لقاء دوري فعّال بين معلمي المادة.", "isNew": true, "prompt": "T — المهمة: أعدّ بروتوكول اجتماع شهري لمجتمع تعلم مهني لمعلمي مادة [المادة] مدته [المدة] دقيقة.\nR — الدور: أنت ميسّر مجتمعات تعلم مهنية.\nA — الجمهور وساحة العمل: فريق من 4 إلى 8 معلمين يناقشون أعمال الطلاب.\nI — التعليمات: ضع خطوات منظمة لمراجعة عينة أعمال، وتحديد فجوة مشتركة، وتبادل استراتيجية واحدة، والاتفاق على تجربة الأسبوع القادم.\nN — المخرجات: أجندة اللقاء + أدوار الفريق + نموذج توثيق القرار.", "indicator": "اللقاء ينتهي بقرار تجريبي واحد داخل الصف."}, {"id": "IM1", "group": "IM", "title": "فحص الخصوصية قبل الإرسال", "goal": "تنقية الأمر من أي بيانات تعريفية.", "isNew": false, "prompt": "T — المهمة: راجع أمري التالي قبل إرساله لأداة ذكاء اصطناعي: [نص الأمر المقترح].\nR — الدور: أنت مسؤول حماية بيانات في مؤسسة تعليمية.\nA — الجمهور وساحة العمل: الأمر سيُرسل لخدمة خارجية، وقد يحتوي بيانات طلاب.\nI — التعليمات: حدّد كل ما يمكن أن يعرّف بشخص (أسماء، أرقام، حالات، صور)، واستبدله بوصف عام، وأعد كتابة الأمر بلا بيانات شخصية، واذكر ما حُذف ولماذا.\nN — المخرجات: نسخة منقّحة من الأمر + قائمة ما حُذف + تنبيه للمخاطر الباقية.", "indicator": "لا اسم ولا رقم ولا حالة شخصية في النسخة النهائية."}, {"id": "IM2", "group": "IM", "title": "التحقق من الحقائق والتحيّز", "goal": "فصل المؤكد عن المحتمل في أي مخرج.", "isNew": false, "prompt": "T — المهمة: دقّق المخرج التالي: [المخرج] بالرجوع إلى [المصدر المعتمد].\nR — الدور: أنت مدقق محتوى تعليمي.\nA — الجمهور وساحة العمل: المخرج سيُستخدم أمام الطلاب، والخطأ فيه مكلف.\nI — التعليمات: استخرج كل ادعاء قابل للتحقق، وصنّفه إلى: مؤكد، مشكوك، خاطئ. واذكر لكل مشكوك مصدراً مطلوباً، ثم اقترح تعديلاً. وأشر إلى أي لغة تحيّز.\nN — المخرجات: جدول الادعاءات + التصنيف + التعديلات + ملاحظات التحيّز.", "indicator": "كل ادعاء مصنّف، ولا ادعاء «مشكوك» بلا مصدر مطلوب."}, {"id": "IM3", "group": "IM", "title": "ميثاق استخدام شخصي", "goal": "حدود مكتوبة لما أسمح به للأداة.", "isNew": false, "prompt": "T — المهمة: اكتب ميثاق استخدام شخصي لأدوات الذكاء الاصطناعي في عملي التعليمي: [سياقي]، بما يتوافق مع [سياسة المؤسسة].\nR — الدور: أنت خبير أخلاقيات تكنولوجيا التعليم.\nA — الجمهور وساحة العمل: الميثاق لي أنا كمعلم، وسيُراجَع كل فصل دراسي.\nI — التعليمات: اكتب ستة بنود قابلة للتحقق: ما أستخدمه فيه، وما لا أستخدمه، وكيف أتحقق، وكيف أذكر الأداة، وما البيانات الممنوعة، وكيف أصحح خطئي.\nN — المخرجات: ميثاق من ستة بنود + حالات ممنوعة + موعد مراجعة.", "indicator": "ستة بنود قابلة للتحقق، وفيها بند للتحقق وبند للبيانات."}, {"id": "IM4", "group": "IM", "title": "قياس الأثر وتحليل النتائج", "goal": "دليل على التعلّم أو الوقت لا انطباع.", "isNew": false, "prompt": "T — المهمة: حلّل أثر استخدامي للأداة على [المؤشر] خلال [الفترة]، وهذه بياناتي: [بيانات قبل/بعد].\nR — الدور: أنت محلل بيانات تعليمية.\nA — الجمهور وساحة العمل: البيانات صغيرة، ولا تسمح باستنتاجات كبيرة.\nI — التعليمات: اعرض البيانات في جدول: المؤشر، القيمة القبلية، البعدية، الفرق. ثم اقترح تفسيرين بديلين لا علاقة لهما بالأداة، واذكر ما ينقص البيانات، ثم قراراً واحداً للأسبوع القادم.\nN — المخرجات: جدول مؤشرات + تفسيرات بديلة + قرار + سؤال قياس.", "indicator": "رقم واحد على الأقل، وتفسير بديل واحد، وقرار مكتوب."}, {"id": "IM5", "group": "IM", "title": "كشف الاعتماد المفرط على الذكاء الاصطناعي", "goal": "إعادة تصميم الواجب لقياس تفكير الطالب الأصيل.", "isNew": true, "prompt": "T — المهمة: راجع هذا الواجب: [وصف المشروع] واقترح كيف أجعله يقيس تفكير الطالب الفعلي لا مخرجات روبوت الدردشة.\nR — الدور: أنت خبير نزاهة أكاديمية في عصر الذكاء الاصطناعي.\nA — الجمهور وساحة العمل: طلاب [الصف] لديهم وصول لأدوات الذكاء التوليدي.\nI — التعليمات: اقترح ثلاثة تعديلات (مثل ربطه بسياق صفي، توثيق المسودة، مناقشة شفهية قصيرة) وأضف تعليمة شفافية.\nN — المخرجات: الواجب المعدّل + سؤال تحقق شفهي.", "indicator": "لا يمكن حله بالنسخ واللصق فقط."}, {"id": "IM6", "group": "IM", "title": "إفصاح الطلاب عن استخدام الذكاء الاصطناعي", "goal": "بناء نموذج شفافية يعلّم الطالب الأمانة الرقمية.", "isNew": true, "prompt": "T — المهمة: صمّم بطاقة إفصاح قصيرة يرفقها طلاب [الصف] بمشاريعهم عند الاستعانة بأدوات الذكاء الاصطناعي.\nR — الدور: أنت مصمم سياسات صفية أخلاقية.\nA — الجمهور وساحة العمل: تُرفق في آخر صفحة من البحث أو المشروع.\nI — التعليمات: اسأل عن الأداة المستخدمة، ونوع المساعدة (عصف ذهني، تدقيق لغوي، شرح)، وكيف تحقق الطالب من المعلومة، وتعهداً بسيطاً بالمسؤولية.\nN — المخرجات: بطاقة إفصاح في 5 أسطر جاهزة للطباعة.", "indicator": "تشجع على الصدق بدلاً من الخوف والإخفاء."}, {"id": "IM7", "group": "IM", "title": "دليل تقييم أخلاقي للأدوات الجديدة", "goal": "قائمة فحص قبل إدخال أي تطبيق ذكاء اصطناعي للصف.", "isNew": true, "prompt": "T — المهمة: أعدّ قائمة فحص من 8 أسئلة أستخدمها قبل اعتماد أداة الذكاء الاصطناعي [الأداة] مع طلاب [الصف].\nR — الدور: أنت مستشار حوكمة وأمن رقمي في التعليم.\nA — الجمهور وساحة العمل: قرار سريع قبل بدء الاستخدام داخل المدرسة.\nI — التعليمات: غطِّ العمر المسموح، وجمع البيانات الشخصية، وإمكانية الحذف، ومستوى الدقة، وتحيّز المحتوى، وإمكانية الاستخدام دون اشتراك مدفوع.\nN — المخرجات: جدول فحص (السؤال، نعم/لا/غير واضح، القرار).", "indicator": "تُنجز في 5 دقائق وتمنح قراراً واضحاً (اعتمد/تحفظ/ارفض)."}];
+
+let activeGroup = 'ALL';
+let currentCard = null;
+let varValues = {};
+const favKey = 'pocket_teacher_favs_v1';
+const notesKey = 'pocket_teacher_notes_v1';
+
+function getFavs() {
+  try { return JSON.parse(localStorage.getItem(favKey) || '[]'); } catch { return []; }
+}
+function getNotes() {
+  try { return JSON.parse(localStorage.getItem(notesKey) || '{}'); } catch { return {}; }
+}
+
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+function renderChips() {
+  const row = document.getElementById('chipRow');
+  const favCount = getFavs().length;
+  let html = `<button class="chip ${activeGroup==='ALL'?'active':''}" onclick="setGroup('ALL')">الكل (${CARDS.length})</button>`;
+  html += `<button class="chip fav-chip ${activeGroup==='FAV'?'active':''}" onclick="setGroup('FAV')">★ المفضّلة (${favCount})</button>`;
+  GROUPS.forEach(g => {
+    const cnt = CARDS.filter(c => c.group === g.id).length;
+    html += `<button class="chip ${activeGroup===g.id?'active':''}" onclick="setGroup('${g.id}')">${g.id} · ${g.name} (${cnt})</button>`;
+  });
+  row.innerHTML = html;
+}
+
+function setGroup(g) {
+  activeGroup = g;
+  renderChips();
+  renderCards();
+}
+
+function renderCards() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const favs = getFavs();
+  const filtered = CARDS.filter(c => {
+    if (activeGroup === 'FAV' && !favs.includes(c.id)) return false;
+    if (activeGroup !== 'ALL' && activeGroup !== 'FAV' && c.group !== activeGroup) return false;
+    if (!q) return true;
+    return (c.id + ' ' + c.title + ' ' + c.goal + ' ' + c.prompt).toLowerCase().includes(q);
+  });
+  document.getElementById('countText').textContent = `عرض ${filtered.length} من ${CARDS.length} بطاقة`;
+  const grid = document.getElementById('cardsGrid');
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748B;">لا توجد بطاقات مطابقة لبحثك.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(c => {
+    const isFav = favs.includes(c.id);
+    return `
+      <article class="p-card">
+        <div class="p-card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="p-code">${c.id}</span>
+            
+          </div>
+          <button class="fav-btn ${isFav?'is-fav':''}" onclick="toggleFav('${c.id}')" title="مفضّلة">★</button>
+        </div>
+        <h3 class="p-title">${c.title}</h3>
+        <p class="p-goal">${c.goal}</p>
+        <div class="p-actions">
+          <button class="btn-open" onclick="openCard('${c.id}')">فتح وتعبئة المتغيّرات</button>
+          <button class="btn-copy-sm" onclick="quickCopy('${c.id}')">نسخ</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function extractVars(text) {
+  const matches = [...text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]);
+  return [...new Set(matches)];
+}
+
+function buildPromptText() {
+  if (!currentCard) return '';
+  let txt = currentCard.prompt;
+  Object.keys(varValues).forEach(k => {
+    const v = varValues[k].trim();
+    if (v) txt = txt.split(`[${k}]`).join(v);
+  });
+  return txt;
+}
+
+function openCard(id) {
+  currentCard = CARDS.find(c => c.id === id);
+  if (!currentCard) return;
+  varValues = {};
+  document.getElementById('mCode').textContent = currentCard.id;
+    document.getElementById('mTitle').textContent = currentCard.title;
+  document.getElementById('mGoal').textContent = currentCard.goal;
+  document.getElementById('mIndicator').textContent = 'مؤشر النجاح: ' + currentCard.indicator;
+  const notes = getNotes();
+  document.getElementById('mNotes').value = notes[currentCard.id] || '';
+
+  const vars = extractVars(currentCard.prompt);
+  const vg = document.getElementById('varsGrid');
+  if (vars.length) {
+    document.getElementById('varsWrap').style.display = 'block';
+    vg.innerHTML = vars.map((v, i) => `
+      <div class="var-field">
+        <label>[${v}]</label>
+        <input type="text" placeholder="أدخل ${v}" oninput="updateVar('${v.replace(/'/g, "\\'")}', this.value)">
+      </div>
+    `).join('');
+  } else {
+    document.getElementById('varsWrap').style.display = 'none';
+  }
+  document.getElementById('mPrompt').textContent = buildPromptText();
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function updateVar(name, val) {
+  varValues[name] = val;
+  document.getElementById('mPrompt').textContent = buildPromptText();
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function saveNote() {
+  if (!currentCard) return;
+  const notes = getNotes();
+  notes[currentCard.id] = document.getElementById('mNotes').value;
+  localStorage.setItem(notesKey, JSON.stringify(notes));
+}
+
+function toggleFav(id) {
+  let favs = getFavs();
+  if (favs.includes(id)) favs = favs.filter(x => x !== id);
+  else favs.push(id);
+  localStorage.setItem(favKey, JSON.stringify(favs));
+  renderChips();
+  renderCards();
+}
+
+function toggleFavCurrent() {
+  if (!currentCard) return;
+  toggleFav(currentCard.id);
+  showToast('تم تحديث قائمة المفضّلة');
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الأمر بنجاح')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('تم نسخ الأمر بنجاح'); } catch {}
+  document.body.removeChild(ta);
+}
+function quickCopy(id) {
+  const c = CARDS.find(x => x.id === id);
+  if (c) copyText(c.prompt);
+}
+function copyModalPrompt() {
+  copyText(buildPromptText());
+}
+
+function exportNotes() {
+  const notes = getNotes();
+  const keys = Object.keys(notes).filter(k => notes[k].trim());
+  if (!keys.length) { showToast('لا توجد ملاحظات محفوظة بعد'); return; }
+  const out = keys.map(k => `=== بطاقة ${k} ===\n${notes[k]}\n`).join('\n');
+  const blob = new Blob([out], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ملاحظات-دليل-جيب-المعلم.txt';
+  a.click();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function downloadWord() {
+  let content = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دليل جيب المعلم — 100 بطاقة تشغيلية</title><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.7;color:#1E293B;}h1{color:#0B1F3A;border-bottom:2px solid #C8A24A;padding-bottom:6px;}h2{color:#0B1F3A;background:#F3EAD3;padding:6px 10px;border-right:4px solid #C8A24A;margin-top:20px;}.card{border:1px solid #CBD5E1;padding:12px;margin-bottom:14px;background:#FFFFFF;border-radius:6px;}.card h3{color:#0B1F3A;margin:0 0 6px 0;}.prompt{background:#F8FAFC;border:1px solid #E2E8F0;padding:10px;white-space:pre-wrap;font-size:10.5pt;line-height:1.7;}</style></head><body><h1>دليل جيب المعلم — 100 بطاقة تشغيلية على إطار TRAIN</h1><p><strong>تأليف وإعداد:</strong> شريف حمدان عرجه</p>`;
+  GROUPS.forEach(g => {
+    content += `<h2>${g.id} — ${g.name}</h2>`;
+    CARDS.filter(c => c.group === g.id).forEach(c => {
+      content += `<div class="card"><h3>${c.id}: ${c.title}</h3><p><strong>الهدف:</strong> ${c.goal}</p><div class="prompt">${c.prompt}</div><p><strong>مؤشر النجاح:</strong> ${c.indicator}</p></div>`;
+    });
+  });
+  content += `</body></html>`;
+  const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'دليل-جيب-المعلم-100-بطاقة.doc';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('جاري تنزيل ملف Word (100 بطاقة)...');
+}
+
+function downloadFullPDF() {
+  const prevGroup = activeGroup;
+  const searchEl = document.getElementById('searchInput');
+  const prevSearch = searchEl ? searchEl.value : '';
+  activeGroup = 'ALL';
+  if (searchEl) searchEl.value = '';
+  renderChips();
+  renderCards();
+  showToast('اختر "Save as PDF" لحفظ الدليل الكامل (100 بطاقة)');
+  setTimeout(() => {
+    window.print();
+    activeGroup = prevGroup;
+    if (searchEl) searchEl.value = prevSearch;
+    renderChips();
+    renderCards();
+  }, 300);
+}
+
+renderChips();
+renderCards();
+</script>
+</body>
+</html>
