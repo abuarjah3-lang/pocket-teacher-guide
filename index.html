@@ -231,8 +231,9 @@
   @page { size: 170mm 240mm; margin: 12mm; }
   @media print {
     .topbar, .controls, .p-actions, .fav-btn, .modal-backdrop, .toast, .tabs { display: none !important; }
-    .tab-panel { display: block !important; margin-bottom: 12px; break-inside: avoid; }
-    .p-card { break-inside: avoid; box-shadow: none; border: 1px solid #94A3B8; }
+    .section-head, .tab-panel h3, .p-title { break-after: avoid; page-break-after: avoid; }
+    .tab-panel { display: block !important; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+    .p-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #94A3B8; }
     .hero { background: #0B1F3A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { background: #fff; font-size: 10.5pt; }
     .cards-grid { grid-template-columns: 1fr; }
@@ -590,15 +591,41 @@ function showToast(msg) {
 }
 
 function downloadWord() {
-  let content = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دليل جيب المعلم — 100 بطاقة تشغيلية</title><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.7;color:#1E293B;}h1{color:#0B1F3A;border-bottom:2px solid #C8A24A;padding-bottom:6px;}h2{color:#0B1F3A;background:#F3EAD3;padding:6px 10px;border-right:4px solid #C8A24A;margin-top:20px;}.card{border:1px solid #CBD5E1;padding:12px;margin-bottom:14px;background:#FFFFFF;border-radius:6px;}.card h3{color:#0B1F3A;margin:0 0 6px 0;}.prompt{background:#F8FAFC;border:1px solid #E2E8F0;padding:10px;white-space:pre-wrap;font-size:10.5pt;line-height:1.7;}</style></head><body><h1>دليل جيب المعلم — 100 بطاقة تشغيلية على إطار TRAIN</h1><p><strong>تأليف وإعداد:</strong> شريف حمدان عرجه</p>`;
+  const esc = (s) => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const formatPrompt = (p) => esc(p)
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => {
+      const m = line.match(/^([TRAIN])(\s*[—-]\s*)(.*)$/);
+      if (m) {
+        return `<p style="margin:4px 0;direction:rtl;unicode-bidi:isolate;text-align:right;"><strong style="color:#0B1F3A;"><span dir="ltr">${m[1]}</span>${m[2]}</strong>${m[3]}</p>`;
+      }
+      return `<p style="margin:4px 0;direction:rtl;unicode-bidi:isolate;text-align:right;">${line}</p>`;
+    })
+    .join('');
+
+  let cardsHtml = '';
   GROUPS.forEach(g => {
-    content += `<h2>${g.id} — ${g.name}</h2>`;
+    cardsHtml += `<h2 style="color:#0B1F3A;background:#F3EAD3;padding:8px 12px;border-right:5px solid #C8A24A;margin:22px 0 12px 0;direction:rtl;text-align:right;page-break-after:avoid;break-after:avoid;"><span dir="ltr" style="unicode-bidi:isolate;">${esc(g.id)}</span> &mdash; ${esc(g.name)}</h2>`;
     CARDS.filter(c => c.group === g.id).forEach(c => {
-      content += `<div class="card"><h3>${c.id}: ${c.title}</h3><p><strong>الهدف:</strong> ${c.goal}</p><div class="prompt">${c.prompt}</div><p><strong>مؤشر النجاح:</strong> ${c.indicator}</p></div>`;
+      cardsHtml += `
+        <div style="border:1px solid #CBD5E1;padding:12px 14px;margin-bottom:14px;background:#FFFFFF;direction:rtl;text-align:right;page-break-inside:avoid;break-inside:avoid;">
+          <h3 style="color:#0B1F3A;margin:0 0 6px 0;direction:rtl;text-align:right;page-break-after:avoid;"><span dir="ltr" style="unicode-bidi:isolate;">${esc(c.id)}</span>: ${esc(c.title)}</h3>
+          <p style="margin:4px 0 8px 0;direction:rtl;text-align:right;"><strong>الهدف:</strong> ${esc(c.goal)}</p>
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-right:4px solid #0B1F3A;padding:10px 12px;font-size:10.5pt;line-height:1.75;direction:rtl;text-align:right;">${formatPrompt(c.prompt)}</div>
+          <p style="margin:8px 0 0 0;color:#166534;direction:rtl;text-align:right;"><strong>مؤشر النجاح:</strong> ${esc(c.indicator)}</p>
+        </div>`;
     });
   });
-  content += `</body></html>`;
-  const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+
+  const content = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دليل جيب المعلم — 100 بطاقة تشغيلية</title></head><body style="font-family:'Cairo','Traditional Arabic',Arial,sans-serif;direction:rtl;text-align:right;line-height:1.7;color:#1E293B;margin:24px;"><div style="border-bottom:3px solid #C8A24A;padding-bottom:10px;margin-bottom:14px;direction:rtl;text-align:right;"><h1 style="color:#0B1F3A;margin:0 0 6px 0;font-size:20pt;">دليل جيب المعلم &mdash; 100 بطاقة تشغيلية على إطار TRAIN</h1><p style="margin:0;color:#475569;"><strong>تأليف وإعداد:</strong> شريف حمدان عرجه</p></div>${cardsHtml}</body></html>`;
+
+  const blob = new Blob(['\ufeff', content], { type: 'application/msword;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
